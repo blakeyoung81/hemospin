@@ -29,9 +29,9 @@ Prices are from December 2026, before tax and shipping. "Listed" means we saw it
 
 | Item | What to get | Price | |
 |---|---|---|---|
-| Motor and controller | mjbots moteus-c1 developer kit | $149 | Listed |
+| Motor and controller | mjbots [moteus-c1 developer kit](https://mjbots.com/products/moteus-c1-developer-kit) | $149 | Listed, but sold out on December 24 |
 | Shield | Stainless pot with walls at least 1 mm thick, 6 mm polycarbonate lid, bolts, two latches | $70 | Estimate |
-| Cut-off | Lid switch, emergency stop button, relay | $20 | Estimate |
+| Cut-off | Lid switch, emergency stop button, 5 V relay, 5 Ω inrush limiter, 3 A fuse | $20 | Estimate |
 | Disc mount | 15 mm hub with a screw-down clamp, printed or turned | $15 | Estimate |
 | Flash | Raspberry Pi Pico, reflective sensor, bright white LED, driver | $30 | Estimate |
 | Camera | USB camera with manual exposure, close-up lens | $60 | Estimate |
@@ -52,6 +52,8 @@ Prices are from December 2026, before tax and shipping. "Listed" means we saw it
 | Microscope | 400x, with a cell counting slide | $150 | Estimate |
 | Cleanup | Bleach, pads, sealed waste bags | $30 | Estimate |
 
+**If the motor kit is still sold out,** you can buy its parts separately: a moteus-c1 controller ($69), an mj5208 motor, an mjcanfd-usb-1x adapter and a 24 V supply. We haven't priced the full set. The software only works with moteus controllers.
+
 **To spend less:** use a makerspace mill for the discs, borrow the microscope, or look at an existing open design. One research group shared files for a [disc spinner and camera](https://data.mendeley.com/datasets/5rrc89f2kj) that they say costs about €350 to make. We haven't checked whether it fits this disc or reaches these speeds.
 
 ## Step 1. Order the discs
@@ -68,11 +70,12 @@ They take longest, so order first.
 1. Bolt the motor to the bottom of the pot, on a stiff plate. Everything that spins stays below the rim.
 2. Make the hub: a 15.0 mm post for the disc's 15.10 mm hole, with a flat shoulder and a screw-down clamp. Keep the clamp under 19 mm across, since the channels start just past that.
 3. Bolt on the polycarbonate lid with two latches.
-4. Wire the lid switch and stop button in series, holding a relay closed. The relay feeds the motor's power supply line. Opening the lid, pressing stop or breaking a wire must all cut power.
+4. Wire the lid switch, stop button and relay as shown in the [wiring guide](../rig/README.md#wiring). Opening the lid, pressing stop or breaking a wire must all cut motor power. Closing the lid again must not bring it back.
 5. Point the camera down through the lid. Mount the LED beside it.
 6. Put a small reflective mark on the hub. The sensor sees it once per turn, and the Pico fires a 10 µs flash each time, so the disc looks frozen.
+7. Install the [rig software](../rig/README.md#set-up). It has only been tested in simulation, so follow its first-run order.
 
-Set the controller's top speed (`servo.max_velocity`) to match 3,300 rpm. Moteus speeds are normally in turns per second, so 3,300 rpm is 55, but confirm the units in the [moteus docs](https://mjbots.github.io/moteus/reference/configuration). This setting reduces motor power above the limit. It isn't an emergency brake. Check the real speed with the reflective sensor.
+The software sets the controller's speed limit before every run, and the Pico cuts power by itself above 3,450 rpm. The controller works in turns per second:
 
 | rpm | 300 | 350 | 500 | 1,500 | 2,400 | 3,000 | 3,300 |
 |---|---|---|---|---|---|---|---|
@@ -93,13 +96,15 @@ The film is one wall of every neck. If it wets easily, a neck could open far too
 
 ## Step 4. Run the five tests
 
+Each test names its command, such as `accuracy`. Run it with `python3 rig/spin.py accuracy --port` and your Pico's port.
+
 Don't move on until a test passes. Film every run. Write down the disc number, lane, coating date and room temperature.
 
 ### Test 1. The spinner is safe and accurate
 
-1. Clamp in a plain disc. Close the lid. Run 300, 500, 1,500, 2,400 and 3,000 rpm.
-2. Take the disc out. At 300 rpm, trip the lid switch 10 times and the stop button 10 times. Power must cut every time.
-3. Spin every new disc empty at 3,300 rpm for 2 minutes, then look for cracks.
+1. With no disc fitted, run `switch`. Trip the lid switch 10 times and the stop button 10 times. Power must cut every time.
+2. Clamp in a plain disc, close the lid and run `accuracy`. It steps through 300, 500, 1,500, 2,400 and 3,000 rpm.
+3. Run `proof` on every new disc while it's empty: 3,300 rpm for 2 minutes. Then look for cracks.
 
 **Pass:** speed within 1% at every step, both switches cut power 10 times out of 10, a 0.25 mm line stays readable at 3,000 rpm, and nothing visibly wobbles.
 
@@ -114,8 +119,8 @@ Don't move on until a test passes. Film every run. Write down the disc number, l
 ### Test 3. The neck and siphon obey the speed
 
 1. Turn the disc film side down. Load the same amount of dyed water into all three lanes through the ports on top.
-2. Raise the speed by 50 rpm at a time, holding 10 seconds. Note when each neck opens.
-3. Hold 1,500 rpm for a minute, then drop to 300. Note when the siphon fills.
+2. Run `neck-hold`: 350 rpm for a minute. Then run `neck-steps`, which raises the speed by 50 rpm every 10 seconds. Note when each neck opens.
+3. Run `siphon`: 1,500 rpm for a minute, then 300. Note when the siphon fills.
 4. Do 10 runs of each neck width. Rinse, dry and check the coating between runs.
 
 We expect these opening speeds, in rpm, across loads of 80 to 98 µL:
@@ -132,10 +137,9 @@ We expect these opening speeds, in rpm, across loads of 80 to 98 µL:
 
 1. Check the pipette on the scale. 50 µL of water should weigh 50 mg, give or take 1.
 2. Using the best neck width, load 80, 89 or 98 µL. Load the same amount in all three lanes. Do 10 runs of each. A lane needs at least 74 µL to work.
-3. Go from rest to 2,400 rpm in about a second. Hold 20 seconds.
-4. Spin at 3,000 rpm for 30 seconds, then under 300 for 20.
-5. Return to 1,500 rpm and photograph the pocket.
-6. Measure the liquid's area with a free tool such as [Fiji](https://fiji.sc). Set the scale from the disc's 80 mm width. The pocket is 1 mm deep, so **25 mm² is 25 µL**.
+3. Run `measure`. It reaches 2,400 rpm in about a second and holds for 20, spins at 3,000 for 30 seconds, slows to 250 for 20, then returns to 1,500.
+4. Photograph the pocket during the last 30 seconds.
+5. Measure the liquid's area with a free tool such as [Fiji](https://fiji.sc). Set the scale from the disc's 80 mm width. The pocket is 1 mm deep, so **25 mm² is 25 µL**.
 
 **Pass:** the average is 23.75 to 26.25 µL, results vary by 5% or less, and the amount loaded shifts the average by no more than 1.25 µL.
 
@@ -145,8 +149,8 @@ We expect these opening speeds, in rpm, across loads of 80 to 98 µL:
 
 1. Let some blood settle overnight in the fridge. Mix the layers to make samples with about 25%, 40% and 55% red cells.
 2. Run 10 lanes of each. Use every disc once.
-3. Load 89 µL. Spin at 2,400 rpm for 20 seconds, then 3,000 for 12 minutes.
-4. Slow to under 300 rpm for 20 seconds, then return to 1,500 and photograph the pocket.
+3. Load 89 µL and run `plasma`: 2,400 rpm for 20 seconds, 3,000 for 12 minutes, then 250 for 20 seconds.
+4. When it returns to 1,500 rpm, photograph the pocket.
 5. Count leftover red cells under the microscope. Compare the color with plasma that settled on its own.
 
 **Pass:** all 30 lanes deliver 23.75 to 26.25 µL, fewer than 0.2% of the red cells remain, and the plasma is no redder than the settled sample.

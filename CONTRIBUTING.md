@@ -12,8 +12,8 @@ Open an issue before starting anything big, so two people don't do the same work
 
 ## Some skill needed
 
-- **Strobe firmware** for a Raspberry Pi Pico: one 10 µs flash per turn, always at the same angle. Timing should vary by less than 10 µs, so use the Pico's PIO hardware instead of a normal interrupt.
-- **Motor script** that runs the speed steps in [BUILD.md](docs/BUILD.md) and logs the real speed.
+- **Try the [rig software](rig/README.md) on real hardware.** It has only run in simulation. Start with the Pico alone: does the flash land once per turn, and does the relay drop when it should?
+- **Review the rig's wiring and safety cut-offs.**
 - **Photo measuring tool** that finds the liquid in a pocket and reports its volume.
 - **Circuit board** for the reader: motor, heater, LEDs, camera and safety switches.
 

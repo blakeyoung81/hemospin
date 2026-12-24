@@ -15,7 +15,8 @@ Prick a finger, fill a clear disc with about five drops, and close the lid. The 
 |---|---|
 | Whole analyzer, 3D model | Drawn. Known faults are listed in [the design notes](docs/DESIGN.md#known-problems). |
 | Plasma test disc | Drawn, with files ready for a milling shop. Not made yet. |
-| Test rig | Parts list and instructions written. Not built yet. |
+| Test rig | Parts list, wiring and instructions written. Not built yet. |
+| Rig software | Written. Tested only in simulation. |
 | Valve speeds, stress, volumes | Calculated by hand formulas. Not simulated or measured. |
 | Electronics, firmware, cell counting | Not started. |
 | Any blood test result | None. |
@@ -35,6 +36,7 @@ Most of this was drafted with an AI assistant. No engineer has reviewed it. If y
 |---|---|
 | [`bench-test/disc`](bench-test/disc) | Test disc: STEP file, [viewable 3D model](bench-test/disc/test-disc.stl), [drawing](bench-test/disc/test-disc-drawing.pdf), [quote request](bench-test/disc/quote-request.txt) and source |
 | [`analyzer`](analyzer) | Whole analyzer: [viewable 3D model](analyzer/analyzer.stl) and the source for every part |
+| [`rig`](rig) | Wiring and software for the test spinner: motor, flash and safety cut-offs |
 | [`calc`](calc) | The valve and stress formulas. Run `python3 calc/valve_speeds.py` |
 | [`docs`](docs) | Instructions, roadmap and design notes |
 | `index.html`, `bench-test/index.html` | Illustrated versions of the design and the test plan. Download the repo and open them in a browser. |

@@ -1,0 +1,12 @@
+partdown 2
+part "Sled stepper and screw" {
+  material "Steel" (density: 0.006 g/mm3)
+  color "#a7adb1"
+  bought
+  designation "8 mm micro stepper with M2 lead screw, 36 mm"
+  sketch body_end on yz(55.1) { can = circle(d: 8, center: [-20, 11]) }
+  can = extrude(body_end, 14)
+  sketch screw_end on yz(18) { screw = circle(d: 2, center: [-20, 11]) }
+  screw = extrude(screw_end, 38)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

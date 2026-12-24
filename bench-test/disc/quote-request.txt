@@ -1,0 +1,34 @@
+Subject: Quote request: small CNC-milled clear acrylic disc
+
+Hello,
+
+Please quote the part in the two attached files:
+  test-disc.step          3D model (mm)
+  test-disc-drawing.pdf   drawing, 3 sheets
+
+Part: disc, 80 mm outside diameter, 5 mm thick, 15.1 mm center hole.
+Shallow channels and pockets are milled into one face. Small ports go through.
+Material: clear cast acrylic (PMMA) sheet, 5 mm nominal.
+
+Please price both options:
+  A.  4 test discs, plus 2 plain discs with no channels
+  B. 10 test discs, plus 2 plain discs with no channels
+The plain discs have the same material, outside diameter and hole (sheet 3).
+
+What matters most:
+  - Chamber and pocket depth 1.00 +/-0.02 mm, measured from the channel face.
+  - Three narrow channels 0.50, 0.35 and 0.20 mm wide, 0.30 mm deep, +/-0.02 mm.
+    Their mouths must stay square and sharp.
+  - Channel floors Ra 0.8 um or better. Both flat faces left as supplied.
+  - No flame, vapor or solvent polishing. No alcohol or solvent cleaning.
+
+Please tell me:
+  1. Price for each option, setup cost, shipping and lead time.
+  2. Can you mill the 0.20 mm channel? If not, what is your narrowest?
+  3. Any tolerance you can't hold, and what you can hold instead.
+  4. Do you normally anneal acrylic after milling?
+  5. Can you report the measured depths and channel widths for each disc?
+
+Please check with me before changing the shape, material or finish.
+
+Thank you.

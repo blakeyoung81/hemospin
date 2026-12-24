@@ -1,0 +1,766 @@
+{
+ "title": "Build it",
+ "about": "Buy, print and assemble a bench prototype",
+ "show": "build",
+ "format": "3.146",
+ "buy": [
+  {
+   "name": "{material} filament, warm white",
+   "parts": [
+    "base.part",
+    "deck.part",
+    "lid.part",
+    "lid_liner.part",
+    "sled_frame.part",
+    "prism_holder.part"
+   ],
+   "note": "About {grams as mass}, for: {parts}",
+   "inputs": [
+    "material = ABS or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, dark gray",
+   "parts": [
+    "reader_block.part"
+   ],
+   "note": "About {grams as mass}. Dark, so the two light tunnels don't leak into each other.",
+   "inputs": [
+    "material = ABS or PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, teal",
+   "parts": [
+    "start_button.part",
+    "latch_release.part"
+   ],
+   "note": "About {grams as mass}, or any color you like",
+   "inputs": [
+    "material = ABS or PETG"
+   ]
+  },
+  {
+   "name": "Clear or frosted PETG filament",
+   "parts": [
+    "light_ring.part"
+   ],
+   "note": "About {grams as mass}, for the light ring",
+   "inputs": [
+    "material = Frosted PETG"
+   ]
+  },
+  {
+   "name": "Clear two-part epoxy, 5 minute",
+   "note": "For the window, light ring, prism holder, camera and hinge pin"
+  },
+  {
+   "name": "UV-curing optical glue",
+   "note": "For the lenses, light rod, pinhole, filters, mirror, prism, LEDs and disc cover"
+  },
+  {
+   "name": "Thermal adhesive tape",
+   "note": "For under the heater plate"
+  },
+  {
+   "name": "Retaining compound (Loctite 638 type)",
+   "note": "For the hub on the motor shaft"
+  },
+  {
+   "name": "JST-GH 1.25 mm cable set, 150 mm",
+   "count": 6
+  },
+  {
+   "name": "USB-C power supply, 5 V 3 A, certified",
+   "count": 1
+  },
+  {
+   "name": "Food coloring",
+   "note": "Stands in for blood in every first test"
+  }
+ ],
+ "tools": [
+  "2.5 mm hex key",
+  "Small screwdrivers",
+  "Tweezers",
+  "Needle file",
+  "UV lamp, 405 nm",
+  "Soldering iron",
+  "Safety glasses"
+ ],
+ "inputs": [
+  "base.size = 160 mm",
+  "deck.well_d = 90 mm",
+  "disc_body.disc_d = 80 mm",
+  "disc_body.well_r = 35 mm"
+ ],
+ "making": [
+  {
+   "parts": [
+    "hub.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "Order the hub from a machine shop",
+     "note": "Send the STEP file.\nAsk for the bore to suit your motor's shaft, and for the disc seat to run true within 0.05 mm.",
+     "do": {
+      "tool": "cnc_lathe"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "window.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "Order the window in polycarbonate",
+     "note": "Polycarbonate, not acrylic. The window is meant to be the shield over the spinning disc, and acrylic cracks more easily.",
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "disc_body.part",
+    "disc_cover.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "Order the disc body and cover",
+     "note": "Ask for clear acrylic with the channels and the counting window polished.\nThis is a test disc for colored water. A disc for blood needs surface coatings and factory-dried reagents.",
+     "do": {
+      "tool": "cnc_mill"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Glue the mirror in the microscope",
+   "note": "Slide the mirror down the tube to the slanted seat, shiny side toward the opening.\nHold it by the edges.",
+   "moves": [
+    {
+     "on": "microscope",
+     "up": "+x"
+    },
+    {
+     "add": "fold_mirror",
+     "on": "microscope",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the filter, then the camera",
+   "note": "The orange filter goes in first.\nCenter the camera chip on the tube before the glue sets.",
+   "moves": [
+    {
+     "add": "emission_filter",
+     "on": "microscope",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "camera",
+     "on": "microscope",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Add the nut, focus stage and lens",
+   "note": "Drop the square nut into its narrow slot.\nGlue the focus stage by its outer frame only.\nThen glue the lens into the stage's moving ring. Nothing else may touch the lens.",
+   "moves": [
+    {
+     "on": "microscope",
+     "up": "+z"
+    },
+    {
+     "add": "lead_nut",
+     "on": "microscope",
+     "from": "+z"
+    },
+    {
+     "add": "focus_stage",
+     "on": "microscope",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "objective",
+     "on": "focus_stage",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Add the two LEDs",
+   "note": "Solder thin wires on first, and lead them out through the side slots.\nBlue goes on the +Y side, with its small filter on top. Amber goes on the other side.",
+   "moves": [
+    {
+     "on": "microscope",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "blue_led",
+      "amber_led"
+     ],
+     "on": "microscope",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "blue_filter",
+     "on": "microscope",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Set the carriage on its rails",
+   "note": "Hold the carriage in the frame and push both rods through from the camera end.\nIt should slide freely. If not, ease the holes with a round needle file.",
+   "moves": [
+    {
+     "add": "sled_frame",
+     "on": "microscope",
+     "from": "-z"
+    },
+    {
+     "add": "rods",
+     "on": "sled_frame",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Add the sled motor",
+   "note": "Pass its screw through the bracket and turn it into the nut.\nGlue the motor to the bracket, and keep glue off the thread.",
+   "moves": [
+    {
+     "add": "focus_motor",
+     "on": "sled_frame",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the start button",
+   "note": "The button goes in from inside the base, then its board on the two posts.\nUse a short screwdriver. The screws cut their own thread in the plastic, so stop when they're snug.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "start_button",
+     "on": "base",
+     "from": "+z",
+     "slide": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "add": "button_board",
+     "on": "base",
+     "from": "+z",
+     "slide": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "add": [
+      "board_screw[8]",
+      "board_screw[9]"
+     ],
+     "on": "button_board",
+     "from": "+z",
+     "slide": [
+      0,
+      9,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Screw in the main board",
+   "note": "The USB-C port faces its opening at the back.",
+   "moves": [
+    {
+     "add": [
+      "main_board",
+      "processor",
+      "chips",
+      "connectors",
+      "usb_port"
+     ],
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "board_screw[0]",
+      "board_screw[1]",
+      "board_screw[2]",
+      "board_screw[3]"
+     ],
+     "on": "main_board",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Screw in the microscope",
+   "note": "Lower it in with the camera toward the side wall, then drive the four screws from below.",
+   "moves": [
+    {
+     "add": "microscope",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "rail_screw",
+     "on": "base",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Put the light ring in the deck",
+   "note": "The LED board goes in first, lights up.\nGlue the frosted ring over it, flush with the deck.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "ring_board",
+     "on": "deck",
+     "from": "+z"
+    },
+    {
+     "add": "light_ring",
+     "on": "deck",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw the motor under the deck",
+   "note": "Hold the motor up from below and drive three small screws from the well side.\nTheir heads must sit flush, or the hub will rub.",
+   "moves": [
+    {
+     "add": "spindle_motor",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "small_screw[0]",
+      "small_screw[1]",
+      "small_screw[2]"
+     ],
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the color reader's optics",
+   "note": "Drop the pinhole onto the shoulder in the inner tunnel, then its short lens, then the light stop.\nThe other lens goes in the outer tunnel. Keep glue off the middle of each part.",
+   "moves": [
+    {
+     "on": "reader_block",
+     "up": "+z"
+    },
+    {
+     "add": "pinhole",
+     "on": "reader_block",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "light_lens",
+     "on": "reader_block",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "light_stop",
+     "on": "reader_block",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "return_lens",
+     "on": "reader_block",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Add the light rod and reader board",
+   "note": "Push the clear rod up into the inner tunnel from below, short of the pinhole.\nScrew the board on, with its LEDs under the rod and the light sensor under the outer tunnel.",
+   "moves": [
+    {
+     "on": "reader_block",
+     "up": "-z"
+    },
+    {
+     "add": "mixing_rod",
+     "on": "reader_block",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "reader_board",
+     "on": "reader_block",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "board_screw[6]",
+      "board_screw[7]"
+     ],
+     "on": "reader_board",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Screw the reader under the deck",
+   "note": "Look through the slot in the well floor and line up both tunnels before you tighten.",
+   "moves": [
+    {
+     "add": "reader_block",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "small_screw[3]",
+      "small_screw[4]"
+     ],
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the lid switch and latch",
+   "note": "With the power off, the spring should hold the pin right across the square opening.\nThe pin comes with its rear collar off. Screw the collar on once the pin is through.",
+   "moves": [
+    {
+     "add": "lid_switch",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "small_screw[7]",
+      "small_screw[8]"
+     ],
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "latch_pin",
+     "on": "latch",
+     "from": "-x"
+    },
+    {
+     "add": "latch",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "small_screw[5]",
+      "small_screw[6]"
+     ],
+     "on": "deck",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Add the encoder board",
+   "note": "Turn the deck over and screw the board to its two posts, chip toward the motor.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "-z"
+    },
+    {
+     "add": "encoder_board",
+     "on": "deck",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "board_screw[4]",
+      "board_screw[5]"
+     ],
+     "on": "encoder_board",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fit the heater, hub and clip",
+   "note": "Tape the heater to the well floor, clear of both openings.\nGlue the hub on the shaft and push the spring clip on its post.\nTurn it by hand: it should touch nothing.",
+   "moves": [
+    {
+     "on": "deck",
+     "up": "+z"
+    },
+    {
+     "add": "heater",
+     "on": "deck",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "hub",
+     "on": "spindle_motor",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "disc_clip",
+     "on": "hub",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Plug in the cables",
+   "note": "Run one to each: spindle motor and encoder, sled motor, camera and LEDs, color reader, heater and light ring, latch and button.\nWire the lid switch in series with the motor's supply. An open lid is then meant to cut its power, whatever the software does."
+  },
+  {
+   "title": "Drop in the latch release",
+   "note": "Stand the orange wedge in its square guide, with the fork at the top.\nIt should lift when you push a paper clip through the small hole underneath.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "+z"
+    },
+    {
+     "add": "latch_release",
+     "on": "base",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Close the case",
+   "note": "Tuck the cables clear of the motor and the sled.\nGuide the fork over the tail of the latch pin as you lower the deck, then drive the four case screws from below.\nTry the paper clip again: it should pull the pin back.",
+   "moves": [
+    {
+     "add": "deck",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "case_screw",
+     "on": "base",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stick on the feet",
+   "note": "They cover the case screws.",
+   "moves": [
+    {
+     "add": "feet",
+     "on": "base",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Make the test disc",
+   "note": "For water tests, leave the reagent beads out.\nGlue the cover on with a thin film of UV glue, keep it out of the channels, and cure it under the lamp.\nThe white patch goes over the lane fed from the rim side.",
+   "moves": [
+    {
+     "add": [
+      "beads_a",
+      "beads_b",
+      "beads_c",
+      "beads_d"
+     ],
+     "on": "disc_body",
+     "from": "+z"
+    },
+    {
+     "add": "disc_cover",
+     "on": "disc_body",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fill the test disc",
+   "note": "Fill the dilution chamber with 99 microlitres of water, and the inlet with colored water.\nPlug in the 1 microlitre sampler, then stick the seal over the inlet.",
+   "moves": [
+    {
+     "add": "cell_sampler",
+     "on": "disc_cover",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "inlet_seal",
+     "on": "disc_cover",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Try the disc on the hub",
+   "note": "Press it down until all three fingers snap over it.\nTurn it by hand. It should run flat and not lift off. Don't power the motor yet.",
+   "moves": [
+    {
+     "add": "disc_body",
+     "on": "hub",
+     "from": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Glue the window into the lid",
+   "note": "It goes in from below, up against the ledge.\nRun glue all the way round and let it cure for a day. The window is meant to be the shield over the disc.",
+   "moves": [
+    {
+     "on": "lid",
+     "up": "-z"
+    },
+    {
+     "add": "window",
+     "on": "lid",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Glue the prism under the window",
+   "note": "Glue the prism into its holder, then the holder to the window.\nIt goes on the side opposite the microscope.",
+   "moves": [
+    {
+     "add": "prism_holder",
+     "on": "window",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "prism",
+     "on": "prism_holder",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Screw the liner into the lid",
+   "note": "The tongue goes at the front, away from the hinge.",
+   "moves": [
+    {
+     "add": "lid_liner",
+     "on": "lid",
+     "from": "-z"
+    },
+    {
+     "add": "liner_screw",
+     "on": "lid_liner",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Hinge the lid on",
+   "note": "Push the paper clip up to hold the latch pin back while you lower the lid.\nLine up the knuckles, slide the hinge pin through and put a drop of glue at each end.",
+   "moves": [
+    {
+     "on": "lid",
+     "up": "+z"
+    },
+    {
+     "add": "lid",
+     "on": "base",
+     "from": "+z"
+    },
+    {
+     "add": "hinge_pin",
+     "on": "base",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Test it with colored water",
+   "note": "Wear safety glasses. Start at 300 rpm with the lid shut, and check that the lid switch stops the motor.\nThe release opens the latch even while the disc coasts, so wait until it stops.\nThe board layout, software, calibration and channel coatings aren't in this plan.\nDon't use this prototype for blood or health decisions."
+  }
+ ],
+ "flexible": [
+  "latch_pin",
+  "disc_clip"
+ ]
+}

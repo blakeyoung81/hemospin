@@ -1,0 +1,11 @@
+partdown 2
+part "Blue LED" {
+  material "Epoxy" (density: 0.0012 g/mm3)
+  color "#4f7fe0"
+  bought
+  designation "3 mm wide-angle LED, 470 nm"
+  sketch plan on xy(31.2) { led = circle(d: 2.9, center: [22, 7.4]) }
+  led = extrude(plan, 5.6)
+  soft = fillet(edges(led.top, led.sides), 0.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

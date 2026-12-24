@@ -1,0 +1,17 @@
+partdown 2
+part "Spindle motor" {
+  material "Steel and copper" (density: 0.0055 g/mm3)
+  color "#8d9499"
+  bought
+  designation "Brushless outrunner, 28 g, 5 V, 5000 rpm, with magnetic encoder"
+  sketch can_plan on xy(23) { can = circle(d: 26) }
+  can = extrude(can_plan, 16)
+  can_round = fillet(edges(can.bottom, can.sides), 1.5)
+  sketch neck_plan on xy(39) { neck = circle(d: 23) }
+  neck = extrude(neck_plan, 3)
+  sketch shaft_plan on xy(42) { shaft = circle(d: 2.96) }
+  shaft = extrude(shaft_plan, 10)
+  mount_holes = hole(neck.top, at: ring(center: [0, 0], d: 19, count: 3, start: 60 deg), d: 1.6, depth: 3.2)
+  frame spin_axis = place(origin: [0, 0, 47], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

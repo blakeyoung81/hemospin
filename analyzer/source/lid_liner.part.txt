@@ -1,0 +1,25 @@
+partdown 2
+part "Lid liner and latch tongue" {
+  material "PETG"
+  color "#faf8f2"
+  made by print(walls: 5, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+  // Closes the underside of the lid.
+  sketch liner_plan on xy(56.8) {
+    sheet = rect(154.4, 154.4, corner: 25.2)
+    opening = circle(d: 112.6)
+    hinge_notch = rect(102, 6, center: [0, 78])
+    outline = sheet - opening - hinge_notch
+  }
+  liner = extrude(liner_plan, 1.8)
+  screw_holes = hole(liner.bottom, at: grid(center: [0, 0], count: [2, 2], step: [118, 118]), d: 2.4, countersink_d: 4.2)
+  // The latch pin goes through this tongue, so it carries the load if someone pulls the lid.
+  sketch tongue_plan on xy(57.5) { tongue = rect(4, 8, center: [0, -70], corner: 0.8) }
+  tongue = extrude(tongue_plan, 14, down: true)
+  sketch pin_view on yz(3) { bore = circle(d: 4.8, center: [-70, 48]) }
+  pin_hole = cut(pin_view, depth: 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The tongue points up, so print it solid and slow.
+  frame print_bed = place(liner.top, at: [0, 0])
+}

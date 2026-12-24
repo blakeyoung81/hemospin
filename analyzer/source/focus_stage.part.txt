@@ -1,0 +1,11 @@
+partdown 2
+part "Focus stage" {
+  material "Steel and copper" (density: 0.0045 g/mm3)
+  color "#3c4246"
+  bought
+  designation "Voice-coil focus stage, +/-0.4 mm, 9.2 mm square"
+  // Moves the lens up and down. Sharp focus is only about 11 micrometres deep, so it's needed for every picture.
+  sketch plan on xy(34) { frame_ring = rect(9.2, 9.2, center: [22, 0], corner: 0.6) - circle(d: 8.2, center: [22, 0]) }
+  stage = extrude(plan, 4.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

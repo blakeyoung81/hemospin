@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home blood analyzer blueprint</title>
+<meta name="claude:search" content="Engineering blueprint for a countertop home blood analyzer that spins a single-use disc of finger-prick blood. Shows the disc working step by step, a playable results report that explains blood counts, cholesterol, sugar, liver and kidney tests, dimensioned drawings, parts cost and what is still unproven. Also a lab-on-a-disc or home lab design document.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b0b0f);--ink:light-dark(#250b11,#fbeeee);--soft:light-dark(#6d4a51,#cfaeb3);--line:light-dark(#e6d5d7,#4a2930);--sun:light-dark(#ffd35c,#54390a);--sunink:light-dark(#2b1500,#ffeec2);--red:light-dark(#b3122a,#ff7384);--plasma:light-dark(#f3b41b,#f0bd45);--pane:light-dark(#fbf3f3,#291318);--ok:light-dark(#1b6b72,#7fd3d8);--warn:light-dark(#8a5200,#ffc061);--part:light-dark(#efe6e4,#3a2329);--metal:light-dark(#b9b3b6,#7b7076);--glass:light-dark(#d9eef2,#27474f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk","Trebuchet MS",sans-serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.4vw,38px);margin-bottom:14px;max-width:24ch}h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(34px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.sun{background:var(--sun);color:var(--sunink)}.pane{background:var(--pane)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.top{align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+button{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sun button[aria-pressed=true]{background:var(--sunink);color:var(--sun);border-color:var(--sunink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+svg{display:block;width:100%;height:auto}svg text{font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .scroll{display:flex;gap:22px;padding:12px max(5vw,16px);white-space:nowrap}nav a{text-decoration:none}
+@media(max-width:900px){nav{position:static}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+#spin{transition:transform 1.4s cubic-bezier(.4,0,.2,1);transform-origin:0 0}
+@media(prefers-reduced-motion:reduce){#spin{transition:none}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.facts b{display:block;font:600 clamp(28px,3.6vw,42px)/1.05 "Familjen Grotesk",sans-serif;margin-bottom:6px}
+@media(max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:700}.n{text-align:end;white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
+.rep{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:20px}
+@media(max-width:820px){.rep{grid-template-columns:minmax(0,1fr)}}
+.t{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;min-height:44px;padding:6px 8px}
+.t[aria-pressed=true]{background:var(--sun);color:var(--sunink)}
+.t small{color:inherit}.tag{font-weight:700;font-size:14px;white-space:nowrap}.ok{color:var(--ok)}.off{color:var(--warn)}.bad{color:var(--red)}
+.t[aria-pressed=true] .tag{color:inherit}
+.g{font:600 18px "Familjen Grotesk",sans-serif;margin:18px 0 2px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+@media(min-width:900px){.stick{position:sticky;top:66px}}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+select,input[type=number]{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5px solid var(--soft);border-radius:8px;min-height:44px;padding:4px 10px}
+#find li{margin-bottom:8px}ul{padding-inline-start:1.2em;margin:0 0 12px}li{margin-bottom:6px;max-width:68ch}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.6em;gap:12px;align-items:center;padding:5px 0}.bar i{display:block;height:18px;background:var(--red);border-radius:3px}.bar span:last-child{text-align:end}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.6em}.bar div{grid-row:2;grid-column:1/3}}
+figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:8px}figure img{display:block;width:100%;height:auto;border-radius:12px;background:#f4efee}
+.note{color:var(--soft);font-size:15px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="band sun"><div class="in two">
+<div><h1>A blood lab that spins on your counter</h1>
+<p style="margin-top:16px">Prick a finger, fill a clear disc with about five drops, and close the lid. The disc spins like a CD, separates the blood, runs the tests and sends a plain explanation to your phone in about 16 minutes. Nothing is mailed and nothing needs the internet.</p>
+<p><b>This is a design, not a tested device.</b> The parts of it work in other machines. Nobody has yet proved this combination on real blood, so its results can't be used for health decisions.</p>
+<div class="row" id="steps" role="group" aria-label="Stage of the run"></div>
+<p id="say" aria-live="polite" style="margin-top:14px;min-height:6.4em"></p></div>
+<figure><svg viewBox="-46 -46 92 92" role="img" aria-label="The test disc seen from above, showing where the blood is at each stage"><defs>
+<radialGradient id="gl"><stop offset="0" stop-color="var(--glass)"/><stop offset="1" stop-color="var(--bg)"/></radialGradient></defs>
+<circle r="42.5" fill="var(--sunink)" opacity=".16" cx="1.2" cy="1.8"/><g id="spin"></g></svg></figure>
+</div></header>
+<nav aria-label="Sections"><div class="scroll"><a href="#answers">Quick answers</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#blueprint">Blueprint</a><a href="#review">Design review</a><a href="#why">Why it should work</a><a href="#cost">Cost</a><a href="#next">Next steps</a><a href="#sources">Sources</a></div></nav>
+
+<section class="band" id="answers"><div class="in"><h2>Quick answers</h2>
+<div class="facts" style="margin:22px 0 30px"><div><b>$149</b>Target price for the reader, once about 10,000 are made</div><div><b>$15</b>Target price for each single-use disc</div><div><b id="cnt"></b>Results from one disc, counting calculated ones</div><div><b>100 µL</b>Blood needed, about five large drops</div></div>
+<div class="two top"><div><h3>Do we need a centrifuge?</h3><p>Yes, but not a separate one. Cholesterol, liver and kidney tests need clear plasma, and red cells get in the way. The disc is its own centrifuge: a small motor turns it at 4,000 rpm, about 450 to 680 times gravity across the disc.</p>
+<h3>What is the best technology today?</h3><p>Two kinds of clinic machine. One spins about 100 µL of blood in a disc and reads color changes. The other photographs blood cells and counts them with image recognition. This design puts both in one box.</p></div>
+<div><h3>Can it find everything?</h3><p>No, and no finger-prick device honestly can. It covers the common checkup: blood count, sugar, cholesterol, liver, kidney and inflammation. Some tests are left out because finger-prick blood gives wrong answers.</p>
+<h3>Is it affordable without insurance?</h3><p>The parts suggest yes at volume. The biggest cost risk is the microscope: one published low-cost design still came to about $613 at 10,000 units. Ours relies on a phone-type camera and a molded plastic lens to get far below that, and this has to be shown to work.</p></div></div></div></section>
+
+<section class="band pane" id="results"><div class="in"><h2>What it can find, and how it explains it</h2>
+<p>This is the report the phone would show. Pick an example person, then tap any test and move its slider to see what each level means. All values are made up.</p>
+<div class="row" id="pre" role="group" aria-label="Example person"></div>
+<div class="row" style="margin-top:12px;align-items:center"><label for="sex">Ranges for</label><select id="sex"><option value="F">Female</option><option value="M">Male</option></select><label for="age">Age</label><input id="age" type="number" min="18" max="100" value="40" style="width:5.5em"></div>
+<div class="rep"><div id="list"></div><div class="stick"><div class="card" id="det" style="margin-bottom:16px"></div><div class="card"><h3>What the results say together</h3><div id="find" aria-live="polite"></div></div></div></div>
+<p class="note" style="margin-top:18px">Ranges are typical US adult ranges. They vary by lab, and they differ in pregnancy and for children. A range outside normal is a reason to repeat or confirm a test, not a diagnosis.</p></div></section>
+
+<section class="band" id="limits"><div class="in"><h2>What it should refuse to report</h2><div class="two top"><div><ul>
+<li><b>Potassium.</b> Squeezing a finger bursts red cells, which leak potassium. In one comparison it failed every agreement check in capillary blood. A wrong potassium can be dangerous.</li>
+<li><b>Thyroid (TSH).</b> A study of 34 tests judged finger-prick blood unsuitable for it.</li>
+<li><b>Heart attack and clotting tests.</b> A false "normal" could stop someone from calling 911.</li>
+<li><b>Cancer, infections by name, vitamins, hormones, genetics and blood type.</b> These need different chemistry, more blood, or both.</li></ul></div>
+<div><h3>When it should say "no result"</h3><ul><li>Too little blood, a clot or a bubble shows up on camera.</li><li>The plasma is pink, meaning red cells burst. Tests that this affects are withheld.</li><li>The two ways of measuring red cells disagree.</li><li>The control wells on the disc read outside their limits.</li><li>The disc is expired, or was warm too long.</li></ul>
+<p>Get emergency help for chest pain, trouble breathing, fainting, confusion or heavy bleeding. Don't wait to run a test.</p></div></div></div></section>
+
+<section class="band pane" id="blueprint"><div class="in"><h2>Blueprint</h2>
+<p>Everything below matches the <a href="https://github.com/blakeyoung81/hemospin/blob/main/analyzer/analyzer.stl">3D model</a>, which you can turn and zoom.</p>
+<div class="two top" style="margin:24px 0"><figure><img src="fig-outside.jpg" width="1500" height="1417" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="The reader with its lid open, showing the clear disc inside a ring of light"><figcaption>The reader with a disc loaded.</figcaption></figure>
+<figure><img src="fig-disc.jpg" width="1500" height="1250" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="The single-use disc from above, with its chambers, channels and 24 wells"><figcaption>The disc. Blood goes in under the green seal. Plasma separates at the upper left (yellow), mixes in the large chamber, then fills the wells at the rim. The small green plug is the 1 µL tip.</figcaption></figure></div>
+<figure style="margin:26px 0;max-width:720px"><img src="fig-exploded.jpg" width="1091" height="1500" loading="lazy" style="width:100%;height:auto;border-radius:10px" alt="Every part of the reader pulled apart, from the lid down to the feet"><figcaption>Every part pulled apart: lid and window, disc, light ring, heater, deck with safety wall, motor, color reader, microscope, main board and base.</figcaption></figure>
+<figure style="margin:26px 0"><div class="scroll"><svg id="sec" style="min-width:680px" viewBox="-112 -18 224 112" role="img" aria-label="Section through the middle of the reader with dimensions in millimeters"></svg></div><figcaption>Section through the disc centerline, seen from the front. Millimeters.</figcaption></figure>
+<div class="two top"><div><h3>The run, step by step</h3><table class="stack"><thead><tr><th>Step</th><th>Disc speed</th><th>Time</th></tr></thead><tbody id="run"></tbody></table><p class="note" style="margin-top:8px">About 16 minutes in total. The separation time is calculated from how fast red cells settle: roughly 3 to 8 minutes, depending on how thick the blood is.</p></div>
+<div><h3>Where 100 µL of blood goes</h3><ul><li><b>About 16 µL, EDTA side.</b> 2 µL of it is stained and counted for white cells.</li><li><b>70 µL, heparin side.</b> Anything extra spills into a waste chamber, so the test always starts from the same amount. That gives 25 µL of plasma, diluted ten times. At least 92 µL has to go in, so the inlet must be filled to the line.</li><li><b>1 µL, separate tip.</b> Diluted about 1:100 for red cells, platelets, hemoglobin and HbA1c.</li><li><b>24 wells, 10 µL each.</b> 13 plasma tests, 6 repeats of the harder ones, 2 controls, 1 blank that checks for burst cells, and 2 for hemoglobin and HbA1c.</li></ul>
+<h3>Why two sides?</h3><p>Blood needs a chemical to stop it clotting. EDTA keeps cells in shape for counting but spoils some chemistry tests, such as ALP. Heparin suits chemistry. Splitting the blood at the inlet gives each test the right one.</p>
+<h3>Counting enough cells</h3><p>At a normal count the camera sees about 8,000 white cells and 4,000 platelets. Chance alone then adds about 1 to 1.6% error. Real error will be larger, mostly from the finger-prick sample itself.</p></div></div></div></section>
+
+<section class="band" id="review"><div class="in"><h2>What our design review found</h2>
+<p>We checked the first version's own dimensions by calculation. It would not have worked. These are the main faults and what we changed.</p>
+<table class="stack"><thead><tr><th>Fault</th><th>Why it mattered</th><th>Change</th></tr></thead><tbody>
+<tr><td><b>Nothing held the diluent back</b></td><td>It would have filled the wells before any plasma arrived.</td><td>Two more siphons, which only let liquid through after the disc slows down.</td></tr>
+<tr><td><b>No overflow for extra blood</b></td><td>4 µL more or less blood changed the plasma dose by about 16%.</td><td>A spill-over channel and waste chamber set the amount.</td></tr>
+<tr><td><b>Cells were counted last</b></td><td>The fast spin packs them against one end of the window.</td><td>Cells are now counted first.</td></tr>
+<tr><td><b>The 1 µL blood measure didn't measure</b></td><td>Blood would have kept flowing through it.</td><td>A separate 1 µL tip that snaps into the disc.</td></tr>
+<tr><td><b>Air holes were too far out</b></td><td>At full speed, blood would have sprayed out of the disc.</td><td>Every air hole now sits closer to the center than the liquid.</td></tr>
+<tr><td><b>The microscope zoomed in too far and couldn't focus</b></td><td>Each photo covered a tenth of the area we assumed. Only about 0.01 mm of depth is sharp.</td><td>A 3.5x lens on a phone-style focus motor.</td></tr>
+<tr><td><b>Red cells were invisible</b></td><td>They don't glow, and nothing lit them.</td><td>An amber light and a white patch on the disc make them show up dark.</td></tr>
+<tr><td><b>The color beam missed the wells</b></td><td>Eight side-by-side LEDs each took a different path.</td><td>A light-mixing rod, a pinhole and a shorter lens.</td></tr></tbody></table>
+<h3 style="margin-top:28px">Still unsolved</h3><ul><li><b>A valve may open too early.</b> By our calculation, the stop that holds blood back opens at 400 to 720 rpm. The run spins at 500 rpm to fill the cell windows, so blood could get past too soon. A slower fill and a narrower stop may fix it. The <a href="bench-test/index.html">bench test plan</a> checks this first.</li><li><b>Water-repellent stops and siphons.</b> They rely on surface coatings, and the speeds at which they open are close together. Only a bench test can settle this.</li><li><b>Diluent pouch.</b> Published pouches need at least 20 kPa to burst open. Ours sees about 14 kPa at full speed, so it needs a weaker seal or a small weight inside.</li><li><b>Counting window depth.</b> An error of 0.02 mm would shift the count by 20%. Dried counting beads of a known number should correct for it.</li><li><b>Color beam width.</b> By our estimate it is still about 2.3 mm wide where it enters a 1.9 mm well. A smaller pinhole should fix it.</li><li><b>Breakage.</b> At full speed the disc holds about 2 joules. By rough estimate the wall and window can take a broken piece, but this needs a real burst test before anyone runs it near people.</li><li><b>Electronics and software.</b> There is no circuit layout, firmware or trained cell-counting model yet.</li></ul></div></section>
+
+<section class="band pane" id="why"><div class="in"><h2>Why it should work, and what isn't proven</h2>
+<table class="stack"><thead><tr><th>Idea</th><th>What others have shown</th><th>What we still have to prove</th></tr></thead><tbody>
+<tr><td><b>Chemistry on a spinning disc</b></td><td>The Piccolo Xpress clinic analyzer spins about 100 µL in an 8 cm disc and reports in about 12 minutes.</td><td>The same accuracy with cheap LEDs, visible-light chemistry and a $15 disc.</td></tr>
+<tr><td><b>Blood count by camera</b></td><td>HemoScreen is FDA cleared for a full count from 40 µL of finger-prick or vein blood. In 100 samples it tracked a lab analyzer closely on most measures, but monocytes (r = 0.753) and basophils (r = 0.452) were weaker.</td><td>That a low-cost lens and phone-type camera are sharp enough. We report three white cell types, not five.</td></tr>
+<tr><td><b>Glowing stain for white cells</b></td><td>LeukoScope counted white cells from a finger prick in under five minutes, tested on 105 cancer patients. It caught five of six abnormal neutrophil counts.</td><td>Missing one in six isn't good enough. Dye amount and timing also have to be tightly controlled.</td></tr>
+<tr><td><b>Finger-prick chemistry</b></td><td>Studies found HbA1c, creatinine and lipids comparable to vein blood. AST and ALT were mostly close, though one study found ALT off by 10.6%.</td><td>Every test on our own disc. We found no finger-prick evidence for CRP, so treat it as the least certain.</td></tr>
+<tr><td><b>Pooling drops</b></td><td>Single drops vary: in some donors hemoglobin moved by more than 2 g/dL between two drops. Six to nine drops gave steady results.</td><td>Whether five larger pooled drops are enough. If not, we need more blood or an upper-arm collector.</td></tr></tbody></table>
+<h2 style="margin-top:44px">New ideas in this design</h2>
+<p>We haven't searched patents, so some of these may already belong to someone.</p>
+<div class="two top"><div><h3>Freeze the spin with light</h3><p>A motor sensor fires the LED for a few millionths of a second at the same angle every turn. The camera can then watch the blood separate while the disc is moving, and catch clots and bubbles early.</p><h3>Measure red cells twice</h3><p>The camera counts red cells, and separately measures how much of the outer chamber the packed red cells fill. If the two disagree, the reader gives no result. Platelets are counted as a ratio to red cells, so a small error in the 1 µL tip matters less.</p></div>
+<div><h3>One camera, many jobs</h3><p>The same camera counts cells, measures the packed red layer, reads the disc's code and checks the fill. That removes parts, which is where the savings come from.</p><h3>Learn your normal</h3><p>The app keeps your own history on your phone. A drop from your usual level can matter even when the number is still in the normal range.</p></div></div></div></section>
+
+<section class="band" id="cost"><div class="in"><h2>What the parts cost</h2><p>These are our estimates, not supplier quotes. We checked two parts online: the main chip lists at about $3.70 to $6.40, and a hobby version of the camera costs $27 for one.</p>
+<div class="two top"><div><h3>Reader: $90 each at 10,000 units</h3><div id="ba"></div><p class="note">One hand-built prototype: about $400 in parts, plus printing time.</p></div>
+<div><h3>Disc: $7.70 each at 100,000 units</h3><div id="bb"></div><p style="margin-top:14px">For comparison, clinic lipid discs sell for about $13 to $15 each and test far less. A patent for a different molded cartridge estimates $5 to $10 each at this volume, so our figure is plausible but not certain.</p><p>At $149 and $15, the reader earns a small margin and the discs carry the business. These prices leave out molds, clinical studies and FDA work.</p></div></div></div></section>
+
+<section class="band pane" id="next"><div class="in"><h2>What stands between this and a real product</h2><div class="two top"><div><h3>Prove the risky parts first</h3><ul><li><b>Spin test.</b> Milled discs with dyed water, then pig blood. Goal: 25 µL of clear plasma, 30 times out of 30. The <a href="bench-test/index.html">bench test plan</a> has the steps and shopping list.</li><li><b>Camera test.</b> Count stained cells on slides against a lab analyzer. Goal: white cells within 15%.</li><li><b>Three tests, then more.</b> Glucose, cholesterol and hemoglobin first. Add a test only when it passes.</li><li><b>Real people.</b> A supervised study comparing finger-prick results with vein blood from the same person.</li></ul></div>
+<div><h3>The rules</h3><p>In the US, selling this for home use needs FDA clearance or approval, including proof that untrained people can use it correctly. A test cleared for home use automatically counts as "waived" under lab rules. Until then it can't be sold or used to make health decisions.</p>
+<h3>The bar to aim for</h3><p>FDA's published goal for home glucose meters is 95% of results within 15% of the lab and 99% within 20%. We'd use that as the minimum for every test and set tighter limits where a small error changes care, such as HbA1c.</p>
+<h3>Lesson from Theranos</h3><p>Theranos promised hundreds of tests from a few drops and hid that they didn't work. This design promises about 30, publishes its misses and refuses to guess.</p></div></div></div></section>
+
+<section class="band" id="sources"><div class="in"><h2>Sources</h2><ul id="src"></ul><p class="note">Researched December 23, 2026. Several papers were read only as summaries or abstracts, so check the full text before building on a figure.</p></div></section>
+<script>{
+const $=i=>document.getElementById(i),P=(r,a)=>[(r*Math.cos(a*Math.PI/180)).toFixed(2),(-r*Math.sin(a*Math.PI/180)).toFixed(2)];
+const sector=(r1,r2,a,b)=>{const l=b-a>180?1:0;return`M${P(r2,a)}A${r2} ${r2} 0 ${l} 0 ${P(r2,b)}L${P(r1,b)}A${r1} ${r1} 0 ${l} 1 ${P(r1,a)}Z`};
+const arc=(r,a,b)=>`M${P(r,a)}A${r} ${r} 0 ${b-a>180?1:0} 0 ${P(r,b)}`;
+const S=[['Load',0,'Add about five drops at the inlet. A separate 1 µL tip, filled from the same finger, snaps into its own port.'],['Count',360,'The disc rocks gently, then stops. The camera counts glowing white cells in one window, and red cells and platelets in the other.'],['Spin',540,'At 4,000 rpm the heavy red cells pack toward the rim. Clear yellow plasma is left near the center.'],['Mix',720,'The disc slows, and a measured amount of plasma siphons across to mix with nine times its volume of water-based diluent.'],['Read',900,'Diluted plasma fills the wells at the rim. Each holds a dried bead that turns a color. The stronger the color, the more there is of that substance.']];
+const cols=['#e2527a','#e98b2a','#d9c021','#c0408f','#4f86c6','#7a5bb5','#e0662f','#3a9a8f'];
+let st=0;
+function disc(){const R='#a80f27',Y='var(--plasma)',e='none',L='stroke="var(--ink)" stroke-width=".35"';let h=`<circle r="40" fill="url(#gl)" stroke="var(--ink)" stroke-width=".6"/><circle r="38.4" fill="none" stroke="var(--ink)" stroke-width=".2" opacity=".5"/>`;
+const W='light-dark(#a9d8ea,#3f7f95)',PK='light-dark(#eebcc0,#8d4a52)',Q=a=>'M'+a.map(q=>P(q[0],q[1])).join('L'),ch=(a,c,w=.6)=>`<path d="${Q(a)}" fill="none" stroke="${c}" stroke-width="${w}"/>`,off='var(--soft)',G='#e9b52c',pl=a=>'M'+a.map(q=>q[0]+' '+-q[1]).join('L');
+h+=ch([[18.2,118.5],[18.2,116.2],[20.4,113.6]],R)+`<path d="${sector(20,29.5,101,115)}" fill="none" ${L}/><path d="${sector(27,29.5,101,115)}" fill="${st>=2?R:e}"/>`;
+h+=`<path d="${sector(17,22.5,118,140)}" fill="${st<2?R:st==2?Y:e}" ${L}/><path d="${sector(23.4,27.3,118,140)}" fill="${R}" ${L}/><path d="${sector(22.2,23.7,126,132)}" fill="${st<2?R:Y}"/>`;
+h+=`<path d="${sector(12,18,245,290)}" fill="${st<3?W:e}" ${L}/><path d="${sector(19,30,164,235)}" fill="${st==3?'light-dark(#ffe28a,#c99b35)':e}" ${L}/>`;
+h+=ch([[17.6,246],[17.6,242],[10.2,241],[10.2,235.5],[20.5,233]],st==3?W:off)+ch([[29.4,234],[29.4,238],[19.5,242.5],[19.5,246],[31.2,249]],st==4?G:off)+`<path d="${Q([[21.41,139],[21.41,143],[14,147],[13.9,153],[24.05,158],[24.2,166]])}" fill="none" stroke="${st==3?G:off}" stroke-width=".7"/>`;
+h+=`<path d="${sector(22,29.5,40,75)}" fill="${PK}" ${L}/><path d="${arc(29.15,7.5,41)}" fill="none" stroke="${st>=1?PK:off}" stroke-width=".7"/><circle cx="${P(23.4,57)[0]}" cy="${P(23.4,57)[1]}" r="1" fill="${R}" ${L}/>`;
+h+=`<path d="${arc(31.25,73,392)}" fill="none" stroke="${st==4?G:off}" stroke-width="${st==4?.9:.4}"/>`;
+h+=`<path d="${arc(17,96,119)}" fill="none" stroke="${R}" stroke-width="1"/><path d="${arc(18,-6,84)}" fill="none" stroke="${R}" stroke-width=".9"/><path d="${pl([[17.9,-1.7],[22.6,-2.2]])}" stroke="${R}" stroke-width=".9"/>`;
+h+=ch([[29.7,-7],[29.7,-12.3],[16.2,-12.3]],off,.4)+ch([[22.2,5.5],[20.5,8]],off,.4);
+for(const c of[2.2,-2.2]){h+=`<rect x="22" y="${c-1.8}" width="8" height="3.6" rx=".5" fill="${st==1?(c>0?'#0d2430':'#f3ead2'):'var(--bg)'}" ${L}/>`;for(let i=0;i<15;i++){const x=22.6+.47*i,y=c+[.9,-.6,.2,-1.2,1.1,-.1,.7,-1,.3,1.2,-.7,.1,-1.2,.8,-.3][i];if(c>0||st>0)h+=`<circle cx="${x}" cy="${y}" r="${c>0?.42:.28}" fill="${st==1&&c>0?'#7dffa0':R}"/>`}}
+for(let i=0;i<24;i++){const own=i==3||i==4,[x,y]=P(35,i*15),[x0,y0]=P(own?29.5:31.3,i*15),[x1,y1]=P(33.6,i*15),on=own?st>=1:st==4;h+=`<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${on?(own?PK:G):off}" stroke-width=".55"/><circle cx="${x}" cy="${y}" r="1.7" fill="${on?(own?'#b8323f':cols[i*5%8]):'var(--bg)'}" fill-opacity="${on?.45+.55*((i*7%10)/10):1}" ${L}/>`;if(!on)h+=`<circle cx="${x}" cy="${y}" r=".8" fill="${cols[i*5%8]}"/>`}
+h+=`<circle cx="0" cy="-14.8" r="3" fill="${R}" ${L}/><circle r="7.6" fill="var(--sun)" ${L}/><circle r="6.2" fill="none" ${L}/>`;
+$('spin').innerHTML=h;$('spin').style.transform=`rotate(${S[st][1]}deg)`;$('say').textContent=S[st][2];
+$('steps').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-pressed="${i==st}">${s[0]}</button>`).join('')}
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b){st=+b.dataset.i;disc();$('steps').children[st].focus();save()}};
+
+// tests: id,name,unit,group,min,max,step,[lowF,highF],[lowM,highM],what,low,high,proof
+const T=[
+['hb','Hemoglobin','g/dL','Blood count',5,20,.1,[12,15.5],[13.5,17.5],'The protein that carries oxygen.','Low is anemia. You may feel tired, cold or short of breath. Common causes are low iron, bleeding, long illness, kidney disease and low B12.','Often dehydration, smoking, high altitude, sleep apnea or testosterone. Rarely a bone marrow condition.',1],
+['hct','Hematocrit','%','Blood count',15,60,.5,[36,46],[41,53],'The share of your blood that is red cells.','Usually means the same as low hemoglobin.','Usually means the same as high hemoglobin.',1],
+['rbc','Red cell count','M/µL','Blood count',2,7.5,.1,[4,5.2],[4.5,5.9],'How many red cells you have.','Fewer red cells, as in anemia.','Dehydration, smoking or altitude. A high count of small cells can be an inherited trait called thalassemia.',1],
+['mcv','Red cell size (MCV)','fL','Blood count',60,125,1,[80,100],[80,100],'Average size of a red cell. It points to the cause of anemia.','Small cells. Low iron is the usual cause, then thalassemia trait.','Large cells. Causes include low B12 or folate, alcohol, liver or thyroid disease and some medicines.',1,'calc'],
+['mch','Hemoglobin per cell (MCH)','pg','Blood count',18,42,.5,[27,33],[27,33],'How much hemoglobin each red cell holds.','Pale cells, usually with low iron.','Usually goes with large cells.',1,'calc'],
+['mchc','Hemoglobin density (MCHC)','g/dL','Blood count',26,40,.1,[32,36],[32,36],'How packed each red cell is with hemoglobin.','Seen in long-standing iron deficiency.','Often a sample problem. Sometimes an inherited red cell condition.',1,'calc'],
+['rdw','Red cell variety (RDW)','%','Blood count',10,28,.1,[11.5,14.5],[11.5,14.5],'How much red cells differ in size.','Not a concern.','Mixed sizes. Often an early sign of low iron, B12 or folate.',1],
+['wbc','White cells','K/µL','Blood count',.5,60,.1,[4,11],[4,11],'Your infection-fighting cells.','Seen with viral infections, some medicines, autoimmune disease and bone marrow problems.','Infection, inflammation, stress, smoking or steroids. Very high counts can mean leukemia and need same-day care.',1],
+['neu','Neutrophils','K/µL','Blood count',0,45,.1,[1.8,7.7],[1.8,7.7],'White cells that fight bacteria.','Raises infection risk. Below 0.5 is severe: any fever is an emergency.','Often a bacterial infection, stress, smoking or steroid medicine.',1],
+['lym','Lymphocytes','K/µL','Blood count',0,20,.1,[1,4.8],[1,4.8],'White cells that fight viruses.','Recent illness, stress, steroids or immune problems.','Usually a viral infection. If it stays high in an older adult, a doctor should check for a slow-growing leukemia.',1],
+['mon','Monocytes','K/µL','Blood count',0,5,.05,[.2,.8],[.2,.8],'White cells that clean up. This is the hardest type for a camera to identify.','Rarely matters alone.','Recovery from infection or long-lasting inflammation.',1],
+['plt','Platelets','K/µL','Blood count',5,1000,5,[150,400],[150,400],'Tiny cells that stop bleeding.','Bruising or bleeding risk. Causes include viruses, medicines, liver disease and immune conditions. Under 20 is urgent.','Often low iron, inflammation or recent surgery. Lasting high counts need follow-up.',1],
+['glu','Glucose (fasting)','mg/dL','Sugar',30,450,1,[70,99],[70,99],'Sugar in your blood now.','Under 70 is low, and under 54 is serious. Take fast sugar and recheck.','Fasting 100 to 125 suggests prediabetes. 126 or more suggests diabetes and needs a second test.',2],
+['a1c','HbA1c','%','Sugar',4,14,.1,[4,5.6],[4,5.6],'Average sugar over about three months.','Can be falsely low after bleeding or with some anemias.','5.7 to 6.4 suggests prediabetes. 6.5 or more suggests diabetes and needs a second test. Low iron can push it up falsely.',2],
+['tc','Total cholesterol','mg/dL','Cholesterol',80,400,1,[0,199],[0,199],'All the cholesterol in your blood.','Rarely a problem.','Adds to heart risk. LDL and non-HDL tell you more.',2],
+['ldl','LDL','mg/dL','Cholesterol',10,300,1,[0,99],[0,99],'The cholesterol that builds up in artery walls.','Good for your heart.','Raises heart attack and stroke risk. 190 or more can be inherited and usually needs treatment.',2,'calc'],
+['hdl','HDL','mg/dL','Cholesterol',15,110,1,[50,999],[40,999],'Helps clear cholesterol.','Linked to higher heart risk, inactivity, smoking and insulin resistance.','Usually fine.',2],
+['non','Non-HDL','mg/dL','Cholesterol',30,350,1,[0,129],[0,129],'Every harmful type of cholesterol added together.','Good for your heart.','Raises heart risk, even when LDL looks fine.',2,'calc'],
+['tg','Triglycerides','mg/dL','Cholesterol',30,1200,5,[0,149],[0,149],'Fat in the blood. It goes up after eating.','Not a concern.','Linked to sugar, alcohol, weight and diabetes. 500 or more can inflame the pancreas.',2],
+['alt','ALT','U/L','Liver',5,1500,1,[7,45],[7,55],'Leaks from injured liver cells.','Not a concern.','Fatty liver is the common cause. Others are alcohol, medicines such as acetaminophen, and hepatitis.',3],
+['ast','AST','U/L','Liver',5,1500,1,[8,43],[8,48],'Leaks from injured liver or muscle.','Not a concern.','Liver injury or hard exercise. If it is more than twice the ALT, alcohol is a common reason.',3],
+['alp','ALP','U/L','Liver',20,800,1,[35,120],[40,129],'Comes from bile ducts and bone.','Uncommon. Can be low zinc or poor nutrition.','Blocked bile flow, bone healing or bone disease. Normal in pregnancy and in growing teens.',3],
+['bil','Bilirubin','mg/dL','Liver',.1,15,.1,[.1,1.2],[.1,1.2],'Yellow waste from old red cells.','Not a concern.','A harmless trait called Gilbert syndrome is common. Others are liver disease, blocked bile ducts and red cell breakdown.',3],
+['alb','Albumin','g/dL','Liver',1.5,6,.1,[3.5,5],[3.5,5],'The main blood protein, made by the liver.','Liver or kidney disease, inflammation or poor nutrition.','Usually dehydration.',3],
+['cre','Creatinine','mg/dL','Kidney',.3,10,.05,[.6,1.1],[.7,1.3],'Muscle waste that kidneys clear.','Usually low muscle mass or pregnancy.','Kidneys may be working poorly. Dehydration, a lot of muscle and creatine supplements also raise it.',3],
+['egfr','Kidney function (eGFR)','mL/min','Kidney',5,130,1,[60,999],[60,999],'Estimated from creatinine, age and sex.','Under 60 for three months means chronic kidney disease. Under 15 is kidney failure.','Healthy filtering.',3,'calc'],
+['bun','Urea nitrogen (BUN)','mg/dL','Kidney',2,120,1,[7,20],[7,20],'Protein waste that kidneys clear.','Low protein diet, pregnancy or liver disease.','Dehydration, kidney disease, high protein diet or bleeding in the gut.',3],
+['ua','Uric acid','mg/dL','Kidney',1,14,.1,[2.6,6],[3.5,7.2],'Can form crystals in joints.','Rarely matters.','Raises the chance of gout and kidney stones. Many people never get symptoms.',3],
+['crp','CRP','mg/L','Inflammation',.2,300,.2,[0,9.9],[0,9.9],'Rises with inflammation anywhere in the body.','Good.','Infection, injury or inflammatory disease. Over 100 often means a serious bacterial infection.',4]
+].map(a=>({id:a[0],name:a[1],unit:a[2],g:a[3],min:a[4],max:a[5],step:a[6],F:a[7],M:a[8],what:a[9],lo:a[10],hi:a[11],pr:a[12],calc:a[13]}));
+$('cnt').textContent=T.length;
+const PR={1:'A clinic device is cleared for counts from a finger prick. Ours has to prove itself.',2:'Home or clinic finger-prick tests for this already exist. Ours has to prove itself.',3:'Works in clinic machines and has been close to vein blood in studies. Unproven on this disc.',4:'Least certain. We found no finger-prick evidence for it.'};
+const base={hb:13.8,hct:41,rbc:4.6,rdw:12.9,wbc:6.4,neu:3.8,lym:2,mon:.45,plt:255,glu:88,a1c:5.2,tc:172,hdl:60,tg:85,alt:20,ast:21,alp:70,bil:.6,alb:4.4,cre:.8,bun:13,ua:4.4,crp:1};
+const X={'Healthy':{},'Low iron':{hb:9.8,hct:31.5,rbc:4.3,rdw:18.2,plt:430},'Prediabetes':{glu:114,a1c:6.1,tc:226,hdl:38,tg:215,alt:62,ast:41,ua:6.8},'Bacterial infection':{wbc:17.2,neu:14.4,lym:1.7,mon:.9,crp:128,glu:104},'Alcohol and liver':{hb:11.6,hct:35.5,rbc:3.4,rdw:15.4,plt:132,alt:88,ast:204,bil:2.1,alb:3.3},'Kidney disease':{hb:10.4,hct:32,rbc:3.6,cre:2.4,bun:46,ua:8.1},'All counts low':{hb:7.6,hct:23,rbc:2.5,wbc:1.6,neu:.4,lym:1.1,mon:.1,plt:18}};
+let who='Low iron',v={...base,...X['Low iron']},sel='hb';
+const sex=()=>$('sex').value,age=()=>Math.min(100,Math.max(18,+$('age').value||40));
+function calc(){v.mcv=v.hct/v.rbc*10;v.mch=v.hb/v.rbc*10;v.mchc=v.hb/v.hct*100;v.non=Math.max(0,v.tc-v.hdl);v.ldl=v.tg<400?Math.max(0,v.tc-v.hdl-v.tg/5):null;const f=sex()=='F',k=f?.7:.9,a=f?-.241:-.302,r=v.cre/k;v.egfr=Math.min(130,142*Math.min(r,1)**a*Math.max(r,1)**-1.2*.9938**age()*(f?1.012:1))}
+const fmt=t=>v[t.id]==null?'—':v[t.id].toFixed(t.step<.1?2:t.step<1?1:0);
+const stat=t=>{const x=v[t.id];if(x==null)return 0;const[a,b]=t[sex()],y=+x.toFixed(t.step<.1?2:t.step<1?1:0);return y<a?-1:y>b?1:0};
+const urgent={hb:x=>x<7,wbc:x=>x>=50||x<1,neu:x=>x<.5,plt:x=>x<20||x>=1000,glu:x=>x<54||x>=300,tg:x=>x>=1000,alt:x=>x>=1000,ast:x=>x>=1000,bil:x=>x>=10,egfr:x=>x<15,bun:x=>x>=100,crp:x=>x>=100};
+const hot=t=>v[t.id]!=null&&urgent[t.id]?.(v[t.id]);
+const tag=t=>v[t.id]==null?['off','No result']:hot(t)?['bad','Urgent']:stat(t)<0?['off','Low']:stat(t)>0?['off','High']:['ok','Normal'];
+const rng=t=>{const[a,b]=t[sex()];return b>=999?`${a} or more`:a==0?`${b} or less`:`${a} to ${b}`};
+function find(){const o=[],by=i=>T.find(t=>t.id==i),L=i=>stat(by(i))<0,H=i=>stat(by(i))>0,mr=Math.round;
+if(L('hb')&&L('wbc')&&L('plt'))o.push(['bad','All three cell types are low','The bone marrow may not be making enough blood. This needs same-day medical care and a lab repeat.']);
+if(L('hb')&&v.mcv<80)o.push(['off',v.rdw>14.5?'Anemia that looks like low iron':'Anemia with small cells',v.rdw>14.5?'Small red cells of mixed sizes fit low iron. A ferritin test would confirm it. Heavy periods and slow bleeding in the gut are common causes, so ask why, and don\'t only take iron.':'This can be low iron or an inherited trait such as thalassemia. A ferritin test helps tell them apart.']);
+else if(L('hb')&&v.mcv>100)o.push(['off','Anemia with large cells','Ask about B12, folate, alcohol, thyroid and medicines.']);
+else if(L('hb'))o.push(['off','Anemia with normal-size cells',v.egfr<60?'Reduced kidney function can cause this. A doctor should check both together.':'Bleeding, long illness and early iron loss are common causes.']);
+if(v.hb<7)o.push(['bad','Very low hemoglobin','Get medical care today.']);
+if(H('hb'))o.push(['off','High hemoglobin','Drink fluids and repeat the test. If it stays high, see a doctor.']);
+if(v.neu<.5)o.push(['bad','Very few neutrophils','A temperature of 100.4 °F (38 °C) or more is an emergency.']);
+if(v.wbc>=50)o.push(['bad','Extremely high white cells','Get medical care today.']);
+else if(H('neu'))o.push([v.crp>=100?'bad':'off',v.crp>=10?'Signs of an active infection or inflammation':'Raised neutrophils',v.crp>=100?'High neutrophils with a very high CRP often mean a serious bacterial infection. See a doctor today. Go to an emergency room for confusion, fast breathing or feeling very unwell.':'Infection, stress, smoking or steroids can cause this.']);
+else if(v.crp>=10)o.push([v.crp>=100?'bad':'off','Inflammation somewhere in the body','CRP can\'t say where. See a doctor if you feel ill or it stays high.']);
+if(H('lym'))o.push(['off','Raised lymphocytes','Usually a virus. Repeat in a few weeks.']);
+if(v.plt<20)o.push(['bad','Very low platelets','There is a real bleeding risk. Get medical care today.']);else if(L('plt'))o.push(['off','Low platelets','Repeat with a lab sample first, since clumping can cause a false low.']);
+if(v.glu<54)o.push(['bad','Very low sugar','Take fast sugar now and recheck in 15 minutes. If the person can\'t swallow or wake, call 911.']);
+else if(v.glu>=300)o.push(['bad','Very high sugar','Get medical care today. Vomiting, belly pain or confusion is an emergency.']);
+else if(v.glu>=126||v.a1c>=6.5)o.push(['off','In the diabetes range','It needs a second test on another day to confirm, unless both sugar tests are already high.']);
+else if(v.glu>=100||v.a1c>=5.7)o.push(['off','In the prediabetes range',v.crp>=10?'Illness pushes sugar up for a while. Repeat this once you are well.':'Losing some weight and moving more can often prevent diabetes. Repeat within a year.']);
+if(v.ldl>=190)o.push(['off','Very high LDL','This can run in families. See a doctor about treatment, and have close relatives checked.']);else if(v.ldl>=130||v.non>=160)o.push(['off','High cholesterol','Your overall heart risk decides treatment. That also needs blood pressure, smoking and family history.']);
+if(v.tg>=500)o.push([v.tg>=1000?'bad':'off','Very high triglycerides','High enough to inflame the pancreas. Severe belly pain is an emergency.']);
+if(v.alt>=1000||v.ast>=1000)o.push(['bad','Severe liver injury','Get medical care today, especially after taking acetaminophen.']);
+else if(H('ast')&&v.ast>2*v.alt)o.push(['off','Liver strain in an alcohol-type pattern','AST more than twice ALT often fits alcohol. Hard exercise can do it too.']);
+else if(H('alt')||H('ast'))o.push(['off','Irritated liver',H('tg')?'With high triglycerides, fatty liver is a common reason.':'Fatty liver, alcohol, medicines and hepatitis are common reasons.']);
+if(H('alp')&&H('bil'))o.push(['off','Bile may not be draining','See a doctor soon. With fever or belly pain, go today.']);
+if(v.egfr<60)o.push([v.egfr<15?'bad':'off','Reduced kidney function','Repeat in a lab soon to rule out a sudden change. If it lasts three months, it is chronic kidney disease. Avoid ibuprofen-type painkillers until you have asked.']);
+if(H('ua'))o.push(['off','Raised uric acid','This matters mainly if you get gout attacks or kidney stones.']);
+if(!o.length&&T.every(t=>!stat(t)))return'<p><b class="ok">Nothing stands out.</b> Every result is in the usual range. That doesn\'t rule out illness, so symptoms still matter.</p>';
+if(!o.length)o.push(['off','Something is slightly out of range','Small changes are common. Repeat it before worrying.']);
+o.sort((a,b)=>(b[0]=='bad')-(a[0]=='bad'));return'<ul>'+o.map(x=>`<li><b class="${x[0]}">${x[1]}.</b> ${x[2]}</li>`).join('')+'</ul>'}
+function det(){const t=T.find(t=>t.id==sel),g=tag(t);$('det').innerHTML=`<h3>${t.name}</h3><p>${t.what}</p><p style="font:600 34px/1 'Familjen Grotesk',sans-serif"><span id="dv">${fmt(t)}</span> <small style="font-size:17px">${t.unit}</small> <span id="dt" class="${g[0]}" style="font-size:20px">${g[1]}</span></p>${t.calc?`<p class="note">Calculated from other results${t.id=='ldl'&&v.ldl==null?'. Not reliable when triglycerides are 400 or more':''}.</p>`:`<label for="sl">Try another level</label><input id="sl" type="range" min="${t.min}" max="${t.max}" step="${t.step}" value="${v[t.id]}">`}<p>Usual range: ${rng(t)} ${t.unit}</p><p><b>If low:</b> ${t.lo}</p><p><b>If high:</b> ${t.hi}</p><p class="note">${PR[t.pr]}</p>`;
+const s=$('sl');if(s)s.oninput=()=>{v[sel]=+s.value;who='';calc();const g=tag(t);$('dv').textContent=fmt(t);$('dt').textContent=g[1];$('dt').className=g[0];list();save()}}
+function list(){let g='',h='';for(const t of T){if(t.g!=g){g=t.g;h+=`<div class="g">${g}</div>`}const k=tag(t);h+=`<button class="t" data-t="${t.id}" aria-pressed="${t.id==sel}"><span>${t.name}</span><span>${fmt(t)} <small>${t.unit}</small></span><span class="tag ${k[0]}">${k[1]}</span></button>`}$('list').innerHTML=h;$('find').innerHTML=find();$('pre').innerHTML=Object.keys(X).map(k=>`<button data-p="${k}" aria-pressed="${k==who}">${k}</button>`).join('')}
+$('list').onclick=e=>{const b=e.target.closest('[data-t]');if(b){sel=b.dataset.t;list();det();document.querySelector(`[data-t=${sel}]`).focus({preventScroll:true});if(innerWidth<=820)$('det').scrollIntoView({block:'start'});save()}};
+$('pre').onclick=e=>{const b=e.target.closest('[data-p]');if(b){who=b.dataset.p;v={...base,...X[who]};calc();list();det();document.querySelector(`[data-p="${who}"]`).focus({preventScroll:true});save()}};
+$('sex').onchange=$('age').onchange=()=>{calc();list();det();save()};
+function save(){self.claude?.hot?.snapshot?.(()=>({st,who,v,sel,sex:sex(),age:$('age').value}))}
+
+$('run').innerHTML=[['Lock the lid, warm up, read the disc code, mix the cell sample','Rocking, under 300 rpm','0:40'],['Fill the two cell windows','500 rpm','0:10'],['Let cells settle, then count them','Stopped, about 40 photos','3:00'],['Measure out the blood; extra spills over','2,400 rpm','0:20'],['Separate plasma from cells','4,000 rpm','5:00'],['Slow down so the siphons fill','Under 300 rpm','0:20'],['Mix by speeding up and slowing down','1,500 to 3,000 rpm','1:00'],['Stop so the last siphon fills','Stopped','0:10'],['Fill the 22 plasma wells','3,000 rpm','0:20'],['React at 37 °C and read colors','1,000 rpm','5:00']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const A=[['Assembled main board',11.5],['Spindle motor, encoder, driver',8],['Camera sensor',8],['Lens, focus motor, LEDs, two filters',15.5],['Microscope sled',5],['Color reader',6],['Heater, sensor, thermal cut-off',3],['Lid latch and safety switches',3],['Housing, window, light ring',8],['Screws, gasket, feet',2],['USB-C power supply',5],['Assembly, test, calibration',12],['Box and guide',3]],B=[['Molded disc halves, bonded',1.5],['Coatings, EDTA and heparin',.6],['Dried chemicals, 24 wells',3],['Stain, counting beads, 1 µL tip',.4],['Diluent pouch, foil bag',.6],['Lancets, wipe, bandage',.4],['Batch calibration and checks',1.2]];
+const bars=d=>{const m=Math.max(...d.map(x=>x[1]));return[...d].sort((a,b)=>b[1]-a[1]).map(x=>`<div class="bar"><span>${x[0]}</span><div><i style="width:${x[1]/m*100}%"></i></div><span>$${x[1].toFixed(2)}</span></div>`).join('')};$('ba').innerHTML=bars(A);$('bb').innerHTML=bars(B);
+
+{ // section drawing, z up: y = 72 - z
+const z=q=>72-q,b=(x,z0,x1,z1,f,r=0,k='')=>`<rect x="${x}" y="${z(z1)}" width="${x1-x}" height="${z1-z0}" rx="${r}" fill="${f}" stroke="var(--ink)" stroke-width=".35" ${k}/>`;
+const tx=(x,y,s,a='start')=>`<text x="${x}" y="${y}" font-size="4.3" text-anchor="${a}" fill="var(--ink)">${s}</text>`,ln=(...p)=>`<path d="M${p.join('L')}" fill="none" stroke="var(--soft)" stroke-width=".3"/>`;
+let h=`<path d="M-80 16H-77V67H77V16H80V65Q80 70 75 70H-75Q-80 70 -80 65Z" fill="var(--part)" stroke="var(--ink)" stroke-width=".35"/>`;
+h+=b(-70,0,-58,2,'var(--metal)')+b(58,0,70,2,'var(--metal)');
+h+=`<path d="M-80 15.6V5Q-80 0 -75 0H-67L-57 7H57L67 0H75Q80 0 80 5V15.6Z" fill="var(--part)" stroke="var(--ink)" stroke-width=".35"/>`;
+h+=b(-53.3,62.5,53.3,65,'var(--glass)');h+=b(-77,53,-49,56,'var(--part)')+b(49,53,77,56,'var(--part)');h+=b(-53,54,-49.5,56,'var(--plasma)')+b(49.5,54,53,56,'var(--plasma)');
+h+=b(-49,42,-46,56,'var(--part)')+b(46,42,49,56,'var(--part)')+b(-49,42,49,44,'var(--part)');h+=b(-44,44,-14,45.5,'var(--red)')+b(14,44,44,45.5,'var(--red)');
+h+=b(-13,20,13,42,'var(--metal)',1.5)+b(-12,45,12,47,'var(--metal)')+b(-1.5,42,1.5,45,'var(--metal)')+b(-40,47,40,53,'var(--glass)',1)+b(-7.5,47,7.5,53,'var(--metal)',.8);
+h+=b(22,47.8,30,52,'#a80f27')+b(-36.3,48,-33.7,52,'#d9c021');
+h+=b(15,16,56,34,'var(--sun)',1.5)+b(21.5,34,30.5,43.5,'var(--sun)',.6)+b(17,10,75,12,'var(--metal)');
+h+=`<path d="M26 ${z(43.5)}L23.5 ${z(47.8)}H28.5Z" fill="#4aa3ff" opacity=".75"/>`+b(21.4,34,30.6,38.5,'var(--metal)',.4)+b(-50,18,-28,42,'var(--sun)',1)+b(-53,57,-31,62.4,'var(--sun)',.6)+`<path d="M-35 ${z(42)}V${z(57)}" stroke="#e98b2a" stroke-width="1"/>`;
+h+=`<path d="M-50 ${z(8.8)}H50" stroke="var(--ok)" stroke-width="1.6" stroke-dasharray="3 1.6"/>`;
+h+=ln([-80,-3],[-80,-12])+ln([80,-3],[80,-12])+ln([-80,-9],[80,-9])+tx(0,-11,'160 mm wide, 165 mm deep with hinge','middle')+ln([84,0],[96,0])+ln([84,72],[96,72])+ln([92,0],[92,72])+`<text transform="translate(97.5 36) rotate(90)" font-size="4.3" text-anchor="middle" fill="var(--ink)">72 mm tall</text>`;
+const lab=(x,y,px,pz,s,a)=>ln([x,y-1.5],[px,z(pz)])+tx(x+(a=='end'?-1:1),y,s,a);
+const L2=(y,px,pz,a,c)=>ln([-86,y-1.5],[px,z(pz)])+tx(-87,y,a,'end')+tx(-87,y+5,c,'end');
+h+=L2(5,-48,63.5,'Clear','window')+L2(19,-30,50,'Disc,','80 × 6')+L2(33,-47.5,49,'Safety','wall')+L2(47,-45,30,'Color','reader')+L2(61,-48,9,'Main','board');
+h+=lab(-50,84,-10,24,'Motor, 4,000 rpm max','end')+lab(14,84,36,20,'Camera microscope on a sliding sled')+lab(-20,91,-20,44.7,'37 °C heater');
+$('sec').innerHTML=h}
+$('src').innerHTML=[['Piccolo Xpress disc: volume, size and time','https://www.accessdata.fda.gov/cdrh_docs/reviews/K200865.pdf','FDA review and maker pages'],['How a spinning blood disc measures and mixes, 8 cm rotor','https://pmc.ncbi.nlm.nih.gov/articles/PMC2548073','Schembri and others, search summary only'],['Siphons that measure plasma on a spinning disc','https://patents.google.com/patent/US6235531','US patent, search summary only'],['Pouches that burst open on a spinning disc','https://pubs.rsc.org/en/Content/ArticleLanding/2013/LC/C3LC50404B','Lab on a Chip, 2013, abstract only'],['HemoScreen: FDA review of the finger-prick blood count','https://www.accessdata.fda.gov/cdrh_docs/reviews/K180020.pdf','FDA'],['HemoScreen compared with a lab analyzer, 100 samples','https://pmc.ncbi.nlm.nih.gov/articles/PMC7798949','PMC'],['LeukoScope: white cells from a finger prick','https://pubs.rsc.org/en/content/articlehtml/2019/ra/c9ra06433h','RSC Advances, 2019'],['Low-cost plastic microscope: optics and $613 cost estimate','https://pmc.ncbi.nlm.nih.gov/articles/PMC4646550','Biomedical Optics Express, 2015'],['Results vary from drop to drop','https://www.eurekalert.org/news-releases/650983','Rice University, 2015'],['Finger-prick and vein blood compared for 34 tests','https://www.degruyterbrill.com/document/doi/10.1515/cclm-2024-0812/html','CCLM, abstract only'],['Capillary device compared with a blood draw','https://becarispublishing.com/doi/10.57264/jpc-2026-0009','Search summary only'],['Capillary blood and liver tests','https://academic.oup.com/jalm/article/8/3/535/6931879','JALM, search summary only'],['Whole-blood chemistry on a disc','https://pubs.rsc.org/en/content/articlehtml/2011/lc/c0lc00205d','Lab on a Chip, 2011, abstract only'],['Truvian adds a full blood count to its clinic analyzer','https://www.businesswire.com/news/home/20260121354762/en/Truvian-Health-Receives-another-FDA-Clearance-for-Complete-Blood-Count-CBC-on-TruVerus','January 2026'],['Lipid disc retail price','https://www.vitalitymedical.com/piccolo-xpress-lipid-panel-quantitative-test-analyzer-discs.html','Vitality Medical'],['Main chip price','https://www.lcsc.com/product-detail/C2913202.html','LCSC'],['Camera board price','https://www.waveshare.com/product/modules/ov5640-camera-board-c.htm','Waveshare'],['Molded cartridge cost estimate','https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11946035','US patent, a different device'],['Home-use tests and lab waiver rules','https://www.fda.gov/medical-devices/vitro-diagnostics/home-use-tests','FDA'],['Glucose meter accuracy limits','https://pmc.ncbi.nlm.nih.gov/articles/PMC7753858','PMC']].map(s=>`<li><a href="${s[1]}">${s[0]}</a>. ${s[2]}.</li>`).join('');
+function start(d){if(d&&d.v){st=d.st|0;who=d.who;v=d.v;sel=d.sel;$('sex').value=d.sex;$('age').value=d.age}calc();disc();list();det()}
+start();self.claude?.hot?.ready?.(d=>d&&d.v&&start(d));
+}</script></body></html>

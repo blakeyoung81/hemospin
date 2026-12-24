@@ -1,0 +1,11 @@
+partdown 2
+part "Blue clean-up filter" {
+  material "Coloured glass" (density: 0.0025 g/mm3)
+  color "#8fc3ea"
+  bought
+  designation "Short-pass filter, 500 nm, 3 mm dia x 1 mm"
+  // Trims the green tail off the blue LED, so it can't pass for the glow of stained cells.
+  sketch plan on xy(37.3) { disc = circle(d: 3, center: [22, 7.4]) }
+  filter = extrude(plan, 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Test disc, cover" {
+  material "Clear PMMA" (density: 0.00118 g/mm3)
+  color "#e8f2f5"
+  made by machine
+  or made by injection_mold, material "Clear COC" (density: 0.00102 g/mm3)
+  sketch plan on xy(52) { outline = circle(d: 80) - circle(d: 15.1) }
+  cover = extrude(plan, 1)
+  inlet_hole = hole(cover.top, at: [0, 14.8], d: 4.5, countersink_d: 5.6)
+  // Two feet reach down to leave a 0.1 mm layer of blood for counting cells.
+  sketch boss_plan on xy(52) { feet = rect(7.9, 3.5, center: [26, -2.2], corner: 0.45) + rect(7.9, 3.5, center: [26, 2.2], corner: 0.45) }
+  counting_feet = extrude(boss_plan, 4.1, down: true)
+  // Air leaves through these as the chambers fill. Each is nearer the centre than the liquid it serves.
+  vents = hole(cover.top, at: [[-10.713, 13.711], [-4.589, 19.877], [-0.429, -12.293], [-19.204, -3.386], [15.839, 15.839], [15.828, -3.451], [20.300, 2.853]], d: 0.6)
+  // The 1 microlitre sampler plugs in here.
+  sampler_port = hole(cover.top, at: [12.745, 19.625], d: 2.1)
+  // White print over the diluted lane only. It sends light back down for the red cell pictures.
+  sketch patch_plan on cover.top { patch = rect(8, 3.6, center: [26, 2.2], corner: 0.3) }
+  white_patch = extrude(patch_plan, 0.05)
+  color white_patch.top "#ffffff"
+  sketch words on cover.top {
+    fill = text("FILL", height: 2.4, font: bold, at: [0, 24.6], align: center)
+    arrow = polygon([[-1.6, 23.6], [1.6, 23.6], [0, 20]])
+  }
+  fill_mark = cut(words, depth: 0.25)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

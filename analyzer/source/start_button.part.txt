@@ -1,0 +1,15 @@
+partdown 2
+part "Start button" {
+  material "PETG"
+  color "#2fa394"
+  made by print(walls: 3, infill: 20)
+  or made by injection_mold, material "ABS"
+  // Pressing it wakes the reader; the lid must be shut before anything spins.
+  sketch end_view on xz(75.5) { cap = circle(d: 13.8, center: [0, 30]) }
+  cap = extrude(end_view, 5.7)
+  soft = fillet(edges(cap.front, cap.sides), 1)
+  sketch flange_view on xz(75.5) { flange = circle(d: 17, center: [0, 30]) }
+  flange = extrude(flange_view, 1.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.back, at: [0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Disc clip" {
+  material "Spring steel" (density: 0.0078 g/mm3)
+  color "#d5d9dc"
+  bought
+  designation "Etched spring-steel clip, 0.2 mm, push-on centre, three fingers"
+  // Pushes onto the hub's post. Its three fingertips are meant to snap over the disc and hold it down.
+  sketch ring_plan on xy(52.6) { ring = circle(d: 9.6) - circle(d: 5.6) }
+  ring = extrude(ring_plan, 0.2)
+  sketch finger_view on xz { finger = polygon([[4, 52.6], [6.2, 52.6], [7.4, 53.05], [8.2, 53.1], [8.2, 53.3], [7.4, 53.25], [6.2, 52.8], [4, 52.8]]) }
+  finger = extrude(finger_view, 1.5, both: true)
+  fingers = spin(finger, count: 3, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

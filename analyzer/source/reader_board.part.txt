@@ -1,0 +1,17 @@
+partdown 2
+part "Colour reader board" {
+  material "FR-4" (density: 0.00185 g/mm3)
+  color "#2f7d62"
+  bought
+  designation "Reader board: 8 LEDs, 405 to 850 nm, photodiode and 24-bit converter"
+  sketch plan on xy(22.4) { outline = rect(34, 24, center: [-38.5, 0], corner: 1.5) }
+  board = extrude(plan, 1.6)
+  screw_holes = hole(board.top, at: [[-46.5, 6.5], [-30.5, -6.5]], d: 2.7)
+  sketch led_plan on board.top { leds = repeat(rect(1, 0.8), at: ring(center: [-35, 0], d: 3, count: 7)) + rect(1, 0.8, center: [-35, 0]) }
+  leds = extrude(led_plan, 0.6)
+  sketch diode_plan on board.top { diode = rect(3.2, 3.2, center: [-42.5, 0]) }
+  photodiode = extrude(diode_plan, 0.8)
+  color leds.top "#f4f1e2"
+  color photodiode.top "#39444a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

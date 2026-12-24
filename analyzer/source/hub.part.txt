@@ -1,0 +1,15 @@
+partdown 2
+part "Spindle hub" {
+  material "6061-T6"
+  color "#b9bec2"
+  made by machine
+  or made by print(process: "SLS"), material "PA12", warning "Balance and runout would be worse at 4,000 rpm"
+  // Centres and carries the disc.
+  sketch section on xz { half = polygon([[1.5, 43], [5, 43], [5, 45.2], [12, 45.2], [12, 47], [7.4, 47], [7.4, 51.8], [6.6, 52.6], [2.8, 52.6], [2.8, 53.6], [1.5, 53.6]]) }
+  hub = revolve(section, axis: y)
+  // The clip's three fingers bend down into these slots as the disc goes on.
+  sketch pocket_plan on hub.top.near([4, 0, 52.6]) { slots = spin(rect(3, 1.8, center: [6.2, 0]), count: 3) }
+  spring_slots = cut(pocket_plan, depth: 3)
+  frame spin_axis = place(origin: [0, 0, 47], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

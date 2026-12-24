@@ -1,0 +1,11 @@
+partdown 2
+part "Lid window" {
+  material "Clear polycarbonate" (density: 0.0012 g/mm3)
+  color "#d9e6ea"
+  made by machine
+  or made by injection_mold
+  // Fits from below, under the lid's ledge. The glue only has to carry its weight.
+  sketch plan on xy(62.5) { outline = circle(d: 106.6) }
+  pane = extrude(plan, 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

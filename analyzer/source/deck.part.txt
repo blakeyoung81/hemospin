@@ -1,0 +1,56 @@
+partdown 2
+part "Deck and spin well" {
+  material "PETG"
+  color "#faf8f2"
+  made by print(walls: 6, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+  param well_d: length = 90 in 89..92 "Inside of the spin well"
+  param wall: length = 5 in 4..6 "Containment wall"
+
+  // The top plate that is seen when the lid is open.
+  sketch plate_plan on xy(53) { outline = rect(154.4, 154.4, corner: 25.2) }
+  plate = extrude(plate_plan, 3)
+  // A thick wall round the disc is meant to keep fragments inside.
+  sketch cup_plan on xy(42) { outline = circle(d: well_d + 2 * wall) }
+  cup = extrude(cup_plan, 14)
+  sketch shoulder_plan on xy(49) { outline = circle(d: 112) }
+  shoulder = extrude(shoulder_plan, 5)
+  sketch bore_plan on xy(56) { bore = circle(d: well_d) }
+  well = cut(bore_plan, depth: 12)
+  // Seat of the light ring, flush with the deck.
+  sketch ring_plan on xy(56) { seat = circle(d: 106.4) - circle(d: 98.6) }
+  ring_seat = cut(ring_plan, depth: 4.2)
+
+  // Openings in the floor: spindle, microscope slot, colour reader.
+  sketch floor_plan on xy(44) {
+    spindle = circle(d: 14)
+    scope = rect(23, 20, center: [28.5, 0], corner: 3)
+    reader = rect(13.4, 5, center: [-38.7, 0], corner: 1.5)
+    openings = spindle + scope + reader
+  }
+  floor_openings = cut(floor_plan)
+  motor_screws = hole(well.floor, at: ring(center: [0, 0], d: 19, count: 3, start: 60 deg), d: 2.2, countersink_d: 4)
+  // These hold the colour reader up against the floor; the heater covers them.
+  reader_screws = hole(well.floor, at: [[-38.5, 7.4, 44], [-38.5, -7.4, 44]], d: 2.2, countersink_d: 4)
+  latch_screws = hole(plate.top, at: [[12, -70, 56], [24, -70, 56], [-10, -72, 56], [-10, -68, 56]], d: 2.2, countersink_d: 4)
+  // Posts hold the encoder board under the motor.
+  sketch post_plan on xy(19.8) { posts = circle(d: 6, center: [0, 17.5]) + circle(d: 6, center: [0, -17.5]) }
+  encoder_posts = extrude(post_plan, 22.6)
+  post_taps = hole(encoder_posts.bottom, at: [[0, 17.5, 19.8], [0, -17.5, 19.8]], d: 2, depth: 7)
+
+  // Bosses that the case screws bite into.
+  sketch boss_plan on xy(20) { bosses = repeat(circle(d: 9), at: [[-60, -60], [60, -60], [60, 60], [-60, 60]]) }
+  bosses = extrude(boss_plan, 33.5)
+  boss_taps = hole(bosses.bottom, at: grid(center: [0, 0], count: [2, 2], step: [120, 120]), d: 2.5, depth: 14)
+
+  // The lid's tongue drops through here into the latch.
+  sketch latch_plan on xy(56) { opening = rect(7, 11, center: [0, -70], corner: 2) }
+  latch_opening = cut(latch_plan)
+  // Room for the hinge.
+  sketch hinge_plan on xy(56) { notch = rect(102, 6, center: [0, 78]) }
+  hinge_notch = cut(hinge_plan)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Printed upside down, so each layer runs in a ring round the containment wall. Needs support inside the well.
+  frame print_bed = place(plate.top, at: [0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Heater plate" {
+  material "Aluminium" (density: 0.0027 g/mm3)
+  color "#c98a4b"
+  bought
+  designation "Aluminium-core heater board, 5 V 4 W, with two temperature sensors and a 60 C thermal cutoff"
+  // Warms the air gap under the disc to 37 C.
+  sketch plan on xy(44) { outline = circle(d: 88) - circle(d: 29) - rect(26, 20, center: [28, 0], corner: 3) - rect(14.4, 6, center: [-39.2, 0], corner: 1) }
+  plate = extrude(plan, 1.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

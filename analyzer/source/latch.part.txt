@@ -1,0 +1,17 @@
+partdown 2
+part "Latch solenoid" {
+  material "Steel and copper" (density: 0.005 g/mm3)
+  color "#8d9499"
+  bought
+  designation "5 V latch solenoid, spring-extended pin with rear tail and collar"
+  sketch end_view on yz(6) { body = rect(10, 9.8, center: [-70, 48], corner: 0.6) }
+  body = extrude(end_view, 24)
+  sketch bore_view on yz(20) { bore = circle(d: 4.2, center: [-70, 48]) }
+  bore = cut(bore_view, depth: 15)
+  taps = hole(body.top, at: [[12, -70, 52.9], [24, -70, 52.9]], d: 1.6, depth: 2.3)
+  // The tail of the pin comes out here, so the release can pull it by hand.
+  sketch tail_view on yz(31) { bore = circle(d: 2.8, center: [-70, 48]) }
+  tail_bore = cut(tail_view, depth: 12)
+  frame pin_axis = place(origin: [6, -70, 48], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

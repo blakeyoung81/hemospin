@@ -1,0 +1,10 @@
+partdown 2
+part "Fold mirror" {
+  material "Glass" (density: 0.0025 g/mm3)
+  color "#dfe7ea"
+  bought
+  designation "First-surface mirror, cut to 6 x 12.4 x 1 mm"
+  sketch side_view on xz { mirror = polygon([[17.6, 29.4], [26.4, 20.6], [25.7, 19.9], [16.9, 28.7]]) }
+  mirror = extrude(side_view, 6, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

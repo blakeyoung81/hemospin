@@ -1,0 +1,12 @@
+partdown 2
+part "Reagent beads A" {
+  material "Freeze-dried reagent" (density: 0.0004 g/mm3)
+  color "#e58a6b"
+  bought
+  designation "Freeze-dried reagent bead, 1.6 mm, set A"
+  // Six of the 24 wells. Each bead holds the dry chemistry for one test.
+  sketch plan on xy(48.6) { beads = repeat(circle(d: 1.6), at: ring(center: [0, 0], d: 70, count: 6, start: 0 deg)) }
+  beads = extrude(plan, 1.5)
+  soft = fillet(edges(beads.top, beads.sides), 0.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

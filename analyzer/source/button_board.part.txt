@@ -1,0 +1,13 @@
+partdown 2
+part "Button board" {
+  material "FR-4" (density: 0.00185 g/mm3)
+  color "#2f7d62"
+  bought
+  designation "Button board with tactile switch and buzzer"
+  sketch end_view on xz(70.4) { board = rect(28, 18, center: [0, 30], corner: 1) }
+  board = extrude(end_view, 1.6)
+  screw_holes = hole(board.back, at: [[-11.4, -70.4, 30], [11.4, -70.4, 30]], d: 2.7)
+  sketch key_view on xz(71.8) { key = rect(6, 6, center: [0, 30]) }
+  key = extrude(key_view, 3.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

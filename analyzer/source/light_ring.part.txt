@@ -1,0 +1,12 @@
+partdown 2
+part "Light ring" {
+  material "Frosted PETG" (density: 0.00127 g/mm3)
+  color "#9fdcd3"
+  made by print(walls: 4, infill: 40)
+  or made by injection_mold, material "Frosted PMMA" (density: 0.00118 g/mm3)
+  // Shows progress and, in red, that the disc is spinning.
+  sketch plan on xy(54) { outline = circle(d: 106) - circle(d: 99) }
+  ring = extrude(plan, 2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

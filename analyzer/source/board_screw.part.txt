@@ -1,0 +1,15 @@
+partdown 2
+part "Board screw" {
+  material "304 stainless"
+  color "#c7ccd0"
+  bought
+  designation "ISO 14583 M2.5 x 6"
+  sketch shank_plan on xy { shank = circle(d: 2.5) }
+  shank = extrude(shank_plan, 6, down: true)
+  sketch head_plan on xy { head = circle(d: 5) }
+  head = extrude(head_plan, 1.8)
+  soft = fillet(edges(head.top, head.sides), 0.8)
+  slot_cut = hole(head.top, at: [0, 0], d: 1.6, depth: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

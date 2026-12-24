@@ -1,0 +1,11 @@
+partdown 2
+part "Emission filter" {
+  material "Coloured glass" (density: 0.0025 g/mm3)
+  color "#e2902c"
+  bought
+  designation "Long-pass filter, 515 nm, 11.8 mm"
+  // Blocks the blue light and lets the glow of stained cells through.
+  sketch end_view on yz(44) { disc = circle(d: 11.8, center: [0, 25]) }
+  filter = extrude(end_view, 2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

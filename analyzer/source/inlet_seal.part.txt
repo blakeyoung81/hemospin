@@ -1,0 +1,11 @@
+partdown 2
+part "Inlet seal" {
+  material "Polyester film" (density: 0.00138 g/mm3)
+  color "#8fd0c4"
+  bought
+  designation "Peel-and-stick seal, 0.1 mm film, 8.4 mm with tab"
+  // Goes over the filling hole once the blood is in.
+  sketch plan on xy(53) { seal = circle(d: 8.4, center: [0, 14.8]) + rect(3, 3, center: [0, 18.5], corner: 0.8) }
+  seal = extrude(plan, 0.1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

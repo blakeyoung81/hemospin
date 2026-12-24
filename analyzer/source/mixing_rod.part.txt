@@ -1,0 +1,11 @@
+partdown 2
+part "Light mixing rod" {
+  material "Clear PMMA" (density: 0.00118 g/mm3)
+  color "#d5e8ee"
+  bought
+  designation "Clear acrylic rod, 4 x 9.4 mm, polished ends"
+  // Blends the eight LEDs, so every color leaves from the same spot.
+  sketch plan on xy(25.2) { disc = circle(d: 4, center: [-35, 0]) }
+  disc = extrude(plan, 9.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Objective lens" {
+  material "Brass and glass" (density: 0.005 g/mm3)
+  color "#c9a45a"
+  bought
+  designation "3.5x, 0.25 NA matched lens pair, f 9.5 mm, 6.5 mm clear aperture"
+  // The slimmer lower half goes through the focus stage. The cone lets both LEDs light the disc past its edge.
+  sketch section on xz { half = polygon([[0, 30.6], [3.9, 30.6], [3.9, 39.1], [4.4, 39.1], [4.4, 40.5], [2.6, 43.4], [0, 43.4]]) }
+  barrel = revolve(section, axis: y)
+  frame lens = place(origin: [0, 0, 34], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

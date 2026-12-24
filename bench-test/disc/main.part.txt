@@ -1,0 +1,102 @@
+partdown 2
+part "Plasma test disc" {
+  material "Clear cast acrylic" (density: 0.00119 g/mm3)
+  color "#d3e6ec"
+  made by machine
+  or made by injection_mold, material "Clear COC" (density: 0.00102 g/mm3), warning "Only worth the mold cost once the shape is proven"
+
+  param disc_d: length = 80 in 78..82 "Disc diameter"
+  param thick: length = 5 in 4.6..5.4 "Sheet thickness"
+  param bore_d: length = 15.1 in 14..16 "Center hole"
+  param neck_1: length = 0.5 in 0.2..0.6 "Neck width, one dot"
+  param neck_2: length = 0.35 in 0.2..0.6 "Neck width, two dots"
+  param neck_3: length = 0.2 in 0.15..0.6 "Neck width, three dots"
+  param neck_deep: length = 0.3 in 0.2..0.4 "Neck and siphon depth"
+  param chamber_deep: length = 1 in 0.9..1.1 "Plasma chamber depth"
+  param pocket_deep: length = 1 in 0.9..1.1 "Measuring pocket depth"
+
+  let sector = formula(r1, r2, a1, a2, is: path([r1 * cos(a1), r1 * sin(a1)], line([r2 * cos(a1), r2 * sin(a1)]), arc([r2 * cos(a2), r2 * sin(a2)], through: [r2 * cos((a1 + a2) / 2), r2 * sin((a1 + a2) / 2)]), line([r1 * cos(a2), r1 * sin(a2)]), arc([r1 * cos(a1), r1 * sin(a1)], through: [r1 * cos((a1 + a2) / 2), r1 * sin((a1 + a2) / 2)])))
+
+  sketch plan on xy { outline = circle(d: disc_d) - circle(d: bore_d) }
+  body = extrude(plan, thick)
+
+  // why: all channels are cut from this one face, and a clear film seals it. Ports go through from the other face, so the film needs no holes.
+  // Blood goes in here. The narrow end reaches inward so the ports stay clear of the liquid while the disc spins.
+  sketch inlet_plan on body.top {
+    well = slot(from: [0, 14.2], to: [0, 16], width: 6) & circle(d: 34.8)
+    port_end = rect(4.8, 3.4, center: [0.2, 11.4], corner: 1)
+    shape = spin(round(well + port_end, 1), count: 3)
+  }
+  inlet = cut(inlet_plan, depth: 3.3)
+
+  // Leads from the inlet to the neck.
+  sketch arm_plan on body.top {
+    lead = stroke([17 * cos(94 deg), 17 * sin(94 deg)], arc([17 * cos(114.4 deg), 17 * sin(114.4 deg)], through: [17 * cos(104 deg), 17 * sin(104 deg)]), width: 0.8) + circle(d: 0.8, center: [17 * cos(94 deg), 17 * sin(94 deg)]) + circle(d: 0.8, center: [17 * cos(114.4 deg), 17 * sin(114.4 deg)])
+    shape = spin(lead, count: 3)
+  }
+  arm = cut(arm_plan, depth: 1)
+
+  // Spinning packs the cells outward and leaves clear plasma inside.
+  // why: the chamber starts inside the neck, so the neck opens on a flat wall, clear of the rounded corners.
+  sketch plasma_plan on body.top { shape = spin(round(sector(16, 22.5, 118 deg, 140 deg), 0.5), count: 3) }
+  plasma_chamber = cut(plasma_plan, depth: chamber_deep)
+  sketch trap_plan on body.top { shape = spin(round(sector(23.4, 27.3, 118 deg, 140 deg), 0.5), count: 3) + spin(sector(22.2, 23.7, 126 deg, 132 deg), count: 3) }
+  cell_trap = cut(trap_plan, depth: 0.95)
+
+  // why: these three stops differ only in width. Keep their mouths sharp, since a rounded mouth lets liquid creep past.
+  sketch neck_plan on body.top {
+    one = sector(17 - neck_1 / 2, 17 + neck_1 / 2, 115 deg, 118.3 deg)
+    two = turn(sector(17 - neck_2 / 2, 17 + neck_2 / 2, 115 deg, 118.3 deg), 120 deg)
+    three = turn(sector(17 - neck_3 / 2, 17 + neck_3 / 2, 115 deg, 118.3 deg), 240 deg)
+    shape = one + two + three
+  }
+  necks = cut(neck_plan, depth: neck_deep)
+
+  // why: extra liquid spills at radius 18.41 and the siphon stops at 21.66. Those two radii and the chamber depth set the 25 microlitres.
+  sketch waste_plan on body.top { shape = spin(round(sector(20, 29.5, 101 deg, 115 deg), 0.75), count: 3) }
+  waste = cut(waste_plan, depth: 1.5)
+  sketch overflow_plan on body.top {
+    spill = stroke([18.16 * cos(118.6 deg), 18.16 * sin(118.6 deg)], arc([18.16 * cos(115.7 deg), 18.16 * sin(115.7 deg)], through: [18.16 * cos(117 deg), 18.16 * sin(117 deg)]), line([20.7 * cos(112.9 deg), 20.7 * sin(112.9 deg)]), width: 0.5)
+    shape = spin(round(spill, 0.24), count: 3)
+  }
+  overflow = cut(overflow_plan, depth: 0.5)
+
+  // Pocket whose filled area gives the volume in a photo: 25 square millimetres is 25 microlitres.
+  sketch pocket_plan on body.top { shape = spin(round(sector(23.4, 29.5, 166 deg, 180 deg), 0.5), count: 3) }
+  pocket = cut(pocket_plan, depth: pocket_deep)
+  // Carries the measured plasma over the top once the disc slows down.
+  sketch siphon_plan on body.top {
+    bend = stroke([[21.41 * cos(139.3 deg), 21.41 * sin(139.3 deg)], [21.41 * cos(143 deg), 21.41 * sin(143 deg)], [14 * cos(147 deg), 14 * sin(147 deg)], [13.9 * cos(153 deg), 13.9 * sin(153 deg)], [24.05 * cos(158 deg), 24.05 * sin(158 deg)], [24.2 * cos(166.6 deg), 24.2 * sin(166.6 deg)]], width: 0.5)
+    shape = spin(round(bend, 0.24), count: 3)
+  }
+  siphon = cut(siphon_plan, depth: neck_deep)
+
+  // Every port sits nearer the center than the liquid it serves.
+  sketch load_plan on body.top { shape = spin(circle(d: 1.6, center: [-0.9, 10.9]), count: 3) }
+  load_ports = cut(load_plan)
+  sketch air_plan on body.top {
+    set = circle(d: 0.8, center: [1.5, 10.9]) + circle(d: 0.8, center: [16.7 * cos(129 deg), 16.7 * sin(129 deg)]) + circle(d: 0.8, center: [20.7 * cos(104 deg), 20.7 * sin(104 deg)]) + circle(d: 0.8, center: [24.05 * cos(176 deg), 24.05 * sin(176 deg)])
+    shape = spin(set, count: 3)
+  }
+  air_ports = cut(air_plan)
+
+  // One, two or three dots by the rim tell the necks apart.
+  sketch dot_plan on body.top {
+    d1 = circle(d: 1, center: [0, 35])
+    d2 = turn(circle(d: 1, center: [-1.1, 35]) + circle(d: 1, center: [1.1, 35]), 120 deg)
+    d3 = turn(circle(d: 1, center: [-2.2, 35]) + circle(d: 1, center: [0, 35]) + circle(d: 1, center: [2.2, 35]), 240 deg)
+    shape = d1 + d2 + d3
+  }
+  dots = cut(dot_plan, depth: 0.3)
+
+  // Tints only tell the chambers apart. The real disc is clear.
+  color inlet.floor "#cf4a48"
+  color arm.floor "#e58a86"
+  color cell_trap.floor "#c9605c"
+  color waste.floor "#b98a88"
+  color plasma_chamber.floor "#f0d488"
+  color pocket.floor "#f0c24e"
+  color siphon.floor "#e0a92e"
+
+  check min_wall >= 0.5
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Latch release" {
+  material "PETG"
+  color "#e0703a"
+  made by print(walls: 4, infill: 60)
+  or made by injection_mold, material "ABS"
+  // For a power cut. A straightened paper clip, pushed up through the 2 mm hole in the base, lifts this wedge. It should draw the pin back 6 mm.
+  // why: the hole is only on the underside, so nobody opens the lid by accident. Wait for the disc to stop first.
+  sketch side_view on xz(66.5) { outline = polygon([[32.5, 4.7], [36.5, 4.7], [36.5, 34.4], [38.5, 36.4], [38.5, 37.4], [31.5, 44.4], [30.6, 44.4], [30.6, 36.3], [32.5, 34.4]]) }
+  wedge = extrude(side_view, 7)
+  // The fork passes either side of the pin's tail.
+  sketch fork_plan on xy(46) { gap = rect(12, 3, center: [35, -70]) }
+  fork = cut(fork_plan, depth: 6.6)
+  frame push_axis = place(origin: [34.5, -70, 4.7], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Printed on its side, so the layers run along it.
+  frame print_bed = place(wedge.front, at: [0, 0])
+}

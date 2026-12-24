@@ -1,0 +1,13 @@
+partdown 2
+part "Rail screw" {
+  material "304 stainless"
+  color "#c7ccd0"
+  bought
+  designation "ISO 14581 M2.5 x 5"
+  sketch section on xz { half = polygon([[0, 0], [2.5, 0], [1.25, 1.25], [1.25, 5], [0, 5]]) }
+  screw = revolve(section, axis: y)
+  sketch drive_plan on xy(0.8) { drive = circle(d: 1.5) }
+  drive = cut(drive_plan, depth: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

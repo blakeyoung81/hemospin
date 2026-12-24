@@ -1,0 +1,42 @@
+partdown 2
+part "Lid" {
+  material "PETG"
+  color "#f3efe6"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+  param size: length = 160 in 150..180 "Width and depth"
+  param top_z: length = 72 in 70..78 "Overall height"
+  param wall: length = 2.5 in 2..3.5 "Wall thickness"
+
+  sketch footprint on xy(56.4) { outline = rect(size, size, corner: 28) }
+  cover = extrude(footprint, top_z - 56.4)
+  top_round = fillet(edges(cover.top, cover.sides), 7)
+  hollow = shell(open: cover.bottom, wall: wall)
+  sketch opening_plan on xy(top_z) { opening = circle(d: 135) }
+  opening = cut(opening_plan, depth: 4)
+  // The dish leads the eye down to the disc. Its inner ledge sits above the window, so a fragment thrown up should push the window against the lid. The skirt overlaps the well.
+  sketch dish_section on xz {
+    half = polygon([[67, top_z], [50.5, 67.2], [50.5, 65.6], [53.5, 65.6], [53.5, 56.8], [56, 56.8], [56, 65.4], [69.5, 70], [69.5, top_z]])
+  }
+  dish = revolve(dish_section, axis: y)
+
+  // Bosses for the liner's screws.
+  sketch boss_plan on xy(58.8) { bosses = repeat(circle(d: 7), at: [[-59, -59], [59, -59], [59, 59], [-59, 59]]) }
+  bosses = extrude(boss_plan, 11.5)
+  boss_taps = hole(bosses.bottom, at: grid(center: [0, 0], count: [2, 2], step: [118, 118]), d: 2, depth: 7)
+
+  // Room for the base's knuckles, then the lid's own knuckle.
+  sketch room_right on yz(50.5) { ring = circle(d: 8.8, center: [80, 56]) }
+  hinge_room_right = cut(room_right, depth: 20.3)
+  sketch room_left on yz(-30.2) { ring = circle(d: 8.8, center: [80, 56]) }
+  hinge_room_left = cut(room_left, depth: 20.3)
+  sketch knuckle_plan on yz(-30) { ring = circle(d: 8, center: [80, 56]) }
+  hinge_knuckle = extrude(knuckle_plan, 60)
+  sketch pin_line on yz { bore = circle(d: 3.1, center: [80, 56]) }
+  pin_bore = cut(pin_line)
+  frame hinge = place(origin: [0, 80, 56], z: [-1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Printed upside down. Needs support under the dish.
+  frame print_bed = place(cover.top, at: [0, 0])
+}

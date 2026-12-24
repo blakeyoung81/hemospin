@@ -1,0 +1,24 @@
+partdown 2
+part "1 uL cell sampler" {
+  material "Polypropylene" (density: 0.0009 g/mm3)
+  color "#3f9f8f"
+  bought
+  designation "1 uL cell sampler, moulded plug with 0.94 mm capillary (custom)"
+  // Its tube fills with 1 microlitre from the finger, then plugs into the disc and seals the port.
+  // Both ends of the tube open inside the disc: the lower end directly, the upper one through a side groove. So diluent can wash the blood out.
+  sketch stem_plan on xy(52) { stem = circle(d: 2.05, center: [12.745, 19.625]) }
+  stem = extrude(stem_plan, 1)
+  sketch tube_plan on xy(51.15) { tube = circle(d: 1.4, center: [12.745, 19.625]) }
+  tube = extrude(tube_plan, 1)
+  sketch head_plan on xy(53) { head = circle(d: 3.4, center: [12.745, 19.625]) }
+  head = extrude(head_plan, 0.6)
+  sketch grip_plan on xy(53.5) { grip = turn(rect(0.9, 3, center: [23.4, 0]), 57 deg) }
+  grip = extrude(grip_plan, 1.7)
+  sketch bore_plan on xy(52.85) { bore = circle(d: 0.94, center: [12.745, 19.625]) }
+  capillary = cut(bore_plan, depth: 1.75)
+  sketch groove_plan on xy(52.85) { groove = turn(rect(0.4, 0.4, center: [22.48, 0]), 57 deg) }
+  side_groove = cut(groove_plan, depth: 0.85)
+  sketch link_plan on xy(52.85) { link = turn(rect(1, 0.4, center: [22.8, 0]), 57 deg) }
+  air_link = cut(link_plan, depth: 0.25)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

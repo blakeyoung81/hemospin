@@ -1,0 +1,12 @@
+partdown 2
+part "Rubber foot" {
+  material "Silicone" (density: 0.00115 g/mm3)
+  color "#6f7476"
+  bought
+  designation "Self-adhesive silicone foot 14 x 2 mm"
+  sketch plan on xy { outline = circle(d: 14) }
+  foot = extrude(plan, 2)
+  soft = fillet(edges(foot.bottom, foot.sides), 0.6)
+  frame seat = place(foot.top, at: [0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

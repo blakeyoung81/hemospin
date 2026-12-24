@@ -1,0 +1,17 @@
+partdown 2
+part "Latch pin" {
+  material "304 stainless"
+  color "#d5d9dc"
+  bought
+  designation ""
+  // A spring keeps this pin through the lid's tongue whenever the power is off.
+  sketch end_view on yz(-3) { pin = circle(d: 4, center: [-70, 48]) }
+  pin = extrude(end_view, 15)
+  nose = chamfer(edges(pin.left, pin.sides), 0.6)
+  sketch tail_view on yz(11) { tail = circle(d: 2.4, center: [-70, 48]) }
+  tail = extrude(tail_view, 22.3)
+  sketch collar_view on yz(31.8) { collar = circle(d: 7, center: [-70, 48]) }
+  collar = extrude(collar_view, 1.5)
+  frame pin_axis = place(origin: [6, -70, 48], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

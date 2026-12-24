@@ -1,0 +1,12 @@
+partdown 2
+part "USB-C port" {
+  material "Steel" (density: 0.005 g/mm3)
+  color "#b8bec2"
+  bought
+  designation "USB-C receptacle, 16 pin"
+  sketch end_view on xz(-69.8) { shell = slot(from: [-2.85, 11.2], to: [2.85, 11.2], width: 3.2) }
+  shell = extrude(end_view, 7.4, down: true)
+  sketch mouth_view on shell.back { mouth = slot(from: [-2.85, 11.2], to: [2.85, 11.2], width: 2.5) - rect(6.7, 0.7, center: [0, 11.2]) }
+  mouth = cut(mouth_view, depth: 5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

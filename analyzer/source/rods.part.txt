@@ -1,0 +1,10 @@
+partdown 2
+part "Guide rods" {
+  material "304 stainless"
+  color "#c7ccd0"
+  bought
+  designation "Ground steel rod 3 x 58 mm"
+  sketch ends on yz(17.2) { rods = circle(d: 3, center: [12, 11]) + circle(d: 3, center: [-12, 11]) }
+  rods = extrude(ends, 57.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

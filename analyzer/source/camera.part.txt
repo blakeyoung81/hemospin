@@ -1,0 +1,13 @@
+partdown 2
+part "Camera board" {
+  material "FR-4" (density: 0.00185 g/mm3)
+  color "#2f7d62"
+  bought
+  designation "5 MP camera board (OV5640), lens removed"
+  sketch end_view on yz(56) { board = rect(18, 18, center: [0, 25], corner: 1) }
+  board = extrude(end_view, 1.2)
+  sketch chip_view on yz(56.2) { chip = rect(7, 7, center: [0, 25]) }
+  sensor = extrude(chip_view, 2.4, down: true)
+  color sensor.left "#31424c"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

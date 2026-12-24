@@ -1,0 +1,11 @@
+partdown 2
+part "Light lens" {
+  material "Clear PMMA" (density: 0.00118 g/mm3)
+  color "#d5e8ee"
+  bought
+  designation "4.8 mm plano-convex lens, f 4.5 mm"
+  // One focal length above the pinhole, so the beam leaves nearly parallel.
+  sketch plan on xy(38.6) { disc = circle(d: 4.8, center: [-35, 0]) }
+  disc = extrude(plan, 2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

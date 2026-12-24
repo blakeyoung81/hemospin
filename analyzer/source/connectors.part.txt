@@ -1,0 +1,12 @@
+partdown 2
+part "Board connectors" {
+  material "Nylon" (density: 0.00115 g/mm3)
+  color "#ece5d0"
+  bought
+  designation "JST-GH 1.25 mm headers"
+  sketch plan on xy(9.6) { headers = repeat(rect(10, 4.4), at: row(from: [-34, 32], to: [34, 32], count: 6)) }
+  headers = extrude(plan, 4.2)
+  sketch mouths on headers.front { slots = repeat(rect(8, 2.2), at: row(from: [-34, 11.9], to: [34, 11.9], count: 6)) }
+  openings = cut(mouths, depth: 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

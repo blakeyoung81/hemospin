@@ -1,0 +1,10 @@
+partdown 2
+part "Hinge pin" {
+  material "304 stainless"
+  color "#c7ccd0"
+  bought
+  designation "Dowel pin 3 x 98 mm"
+  sketch end_view on yz(-49) { pin = circle(d: 3, center: [80, 56]) }
+  pin = extrude(end_view, 98)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

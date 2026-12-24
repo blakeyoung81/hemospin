@@ -1,0 +1,11 @@
+partdown 2
+part "Fold prism" {
+  material "Clear PMMA" (density: 0.00118 g/mm3)
+  color "#d5e8ee"
+  bought
+  designation "Moulded acrylic trapezoid prism 13.5 x 4.5 x 8 mm"
+  // Carries the light over the rim: up through a well, across, and down outside the disc.
+  sketch side_view on xz { prism = polygon([[-32, 57.2], [-45.5, 57.2], [-41, 61.7], [-36.5, 61.7]]) }
+  prism = extrude(side_view, 8, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

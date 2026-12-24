@@ -1,0 +1,73 @@
+partdown 2
+part "Base tub" {
+  material "PETG"
+  color "#f3efe6"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+  or made by injection_mold, material "ABS"
+  param size: length = 160 in 150..180 "Width and depth"
+  param rim_z: length = 56 in 54..60 "Height of the parting line"
+  param wall: length = 2.5 in 2..3.5 "Wall thickness"
+
+  // The soft square footprint.
+  sketch footprint on xy(2) { outline = rect(size, size, corner: 28) }
+  tub = extrude(footprint, rim_z - 2)
+  // A rolled bottom edge lifts the body off the counter visually.
+  bottom_round = fillet(edges(tub.bottom, tub.sides), 5)
+  hollow = shell(open: tub.top, wall: wall)
+
+  // Tubes at the corners take the case screws from below.
+  sketch tube_plan on xy(4) { tubes = repeat(circle(d: 10), at: [[-60, -60], [60, -60], [60, 60], [-60, 60]]) }
+  screw_tubes = extrude(tube_plan, 16)
+  screw_holes = hole(tub.bottom, at: grid(center: [0, 0], count: [2, 2], step: [120, 120]), d: 3.4, counterbore_d: 6.4, counterbore_depth: 15)
+
+  // Standoffs hold the main board clear of the floor.
+  sketch standoff_plan on xy(4) { posts = repeat(circle(d: 6), at: [[-46, 32], [46, 32], [46, 72], [-46, 72]]) }
+  standoffs = extrude(standoff_plan, 4)
+  board_taps = hole(standoffs.top, at: [[-46, 32], [46, 32], [46, 72], [-46, 72]], d: 2, depth: 5)
+
+  // Countersunk screws hold the microscope rails from below.
+  rail_holes = hole(tub.bottom, at: [[30, 15.5, 2], [66, 15.5, 2], [24, -23.5, 2], [46, -23.5, 2]], d: 2.8, countersink_d: 5.2)
+
+  // Two outer hinge knuckles.
+  sketch knuckle_right on yz(30.5) { ring = circle(d: 8, center: [80, 56]) }
+  hinge_right = extrude(knuckle_right, 19.5)
+  sketch knuckle_left on yz(-50) { ring = circle(d: 8, center: [80, 56]) }
+  hinge_left = extrude(knuckle_left, 19.5)
+  // Room for the lid's knuckle to turn.
+  sketch knuckle_room on yz(30.3) { ring = circle(d: 8.8, center: [80, 56]) }
+  hinge_room = cut(knuckle_room, depth: 60.6)
+  sketch pin_line on yz { bore = circle(d: 3.1, center: [80, 56]) }
+  pin_bore = cut(pin_line)
+
+  // USB-C opening, wide enough for a plug's overmould.
+  sketch usb_view on xz(-76) { opening = rect(13.5, 7.5, center: [0, 11.2], corner: 3.6) }
+  usb_opening = cut(usb_view, depth: 5)
+
+  // Start button hole.
+  sketch button_view on xz(81) { opening = circle(d: 14.4, center: [0, 30]) }
+  button_opening = cut(button_view, depth: 5)
+
+  // Posts carry the button board just behind the button.
+  sketch post_view on xz(72) { posts = circle(d: 5, center: [-11.4, 30]) + circle(d: 5, center: [11.4, 30]) }
+  button_posts = extrude(post_view, 6)
+  post_taps = hole(button_posts.back, at: [[-11.4, -72, 30], [11.4, -72, 30]], d: 2, depth: 5)
+
+  // Guide for the latch release. A paper clip reaches it from below through a 2 mm hole.
+  sketch guide_plan on xy(4) { guide = rect(8, 11, center: [34.5, -70], corner: 0.5) }
+  release_guide = extrude(guide_plan, 18)
+  sketch guide_bore on xy(22) { bore = rect(4.5, 7.5, center: [34.5, -70]) }
+  release_bore = cut(guide_bore, depth: 17.5)
+  release_hole = hole(tub.bottom, at: [34.5, -70, 2], d: 2)
+
+  // A thumb notch under the front edge of the lid.
+  sketch thumb_view on xz(81) { notch = rect(40, 6, center: [0, 56], corner: 1.5) }
+  thumb_notch = cut(thumb_view, depth: 4)
+
+  // Air slots under the main board.
+  sketch vent_plan on xy(5) { slots = repeat(slot(from: [0, 40], to: [0, 62], width: 2.4), at: row(from: [-30, 0], to: [30, 0], count: 11)) }
+  vents = cut(vent_plan, depth: 4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The floor sits on the bed.
+  frame print_bed = place(tub.bottom, at: [0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Driver chips" {
+  material "Epoxy" (density: 0.0019 g/mm3)
+  color "#34383b"
+  bought
+  designation "Motor driver, stepper driver, latch driver, heater switch, 5 V to 3.3 V supply"
+  sketch plan on xy(9.6) {
+    chips = rect(7, 7, center: [0, 50]) + rect(5, 5, center: [14, 46]) + rect(5, 5, center: [14, 56]) + rect(6, 5, center: [26, 50]) + rect(4, 4, center: [-10, 62]) + rect(8, 8, center: [20, 66]) + rect(8, 8, center: [32, 64]) + rect(3, 6, center: [36, 48])
+  }
+  chips = extrude(plan, 1.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

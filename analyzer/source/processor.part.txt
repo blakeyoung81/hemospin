@@ -1,0 +1,13 @@
+partdown 2
+part "ESP32-S3 module" {
+  material "Steel and FR-4" (density: 0.003 g/mm3)
+  color "#cfd4d6"
+  bought
+  designation "ESP32-S3-WROOM-1, 16 MB flash, 8 MB PSRAM"
+  sketch plan on xy(9.6) { outline = rect(25.5, 18, center: [-36, 52], corner: 0.4) }
+  base = extrude(plan, 0.8)
+  sketch can_plan on base.top { can = rect(18, 16, center: [-32.8, 52], corner: 0.6) }
+  can = extrude(can_plan, 2.3)
+  color base.top "#2b3a34"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

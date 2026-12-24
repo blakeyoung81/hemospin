@@ -1,0 +1,11 @@
+partdown 2
+part "Light stop" {
+  material "304 stainless"
+  color "#50585c"
+  bought
+  designation "Blackened disc, 1.0 mm hole, 4.9 x 0.9 mm"
+  // Closes the top of the light tunnel to a 1 mm hole.
+  sketch plan on xy(41) { disc = circle(d: 4.9, center: [-35, 0]) - circle(d: 1, center: [-35, 0]) }
+  disc = extrude(plan, 0.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

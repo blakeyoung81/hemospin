@@ -1,0 +1,32 @@
+partdown 2
+part "Microscope carriage" {
+  material "PA12"
+  color "#50585c"
+  made by print(process: "SLS")
+  or made by injection_mold, material "ABS"
+  // Drawn with the lens at radius 22, the inner end of its travel.
+  sketch plate_plan on xy(8) { plate = rect(28, 29, center: [36, 0], corner: 1.5) + rect(8, 10, center: [30, -18.5], corner: 1) }
+  plate = extrude(plate_plan, 6)
+  sketch side_view on xz { housing = polygon([[15, 14], [56, 14], [56, 34], [15, 34]], corner: [0.5, 1, 3, 1.5]) }
+  housing = extrude(side_view, 19.6, both: true)
+  // Light turns the corner here, so the long lens tube can lie flat.
+  sketch tube_view on yz(56) { bore = circle(d: 12, center: [0, 25]) }
+  tube_bore = cut(tube_view, depth: 39.5)
+  lens_bore = hole(housing.side(edge[2]), at: [22, 0, 34], d: 9, depth: 5)
+  // Two sleeves hold the LEDs beside the focus stage: blue on one side, amber on the other.
+  sketch sleeve_plan on xy(33) { sleeves = circle(d: 4.6, center: [22, 7.4]) + circle(d: 4.6, center: [22, -7.4]) }
+  led_sleeves = extrude(sleeve_plan, 5.6)
+  sketch led_plan on xy(38.6) { bores = circle(d: 3.1, center: [22, 7.4]) + circle(d: 3.1, center: [22, -7.4]) }
+  led_bores = cut(led_plan, depth: 7.6)
+  // The LED leads leave sideways through these.
+  sketch lead_plan on xy(31.4) { slots = rect(2, 3, center: [22, 9]) + rect(2, 3, center: [22, -9]) }
+  lead_slots = cut(lead_plan, depth: 2.6)
+  // A nut drops in here and rides on the lead screw.
+  sketch nut_plan on xy(14) { pocket = rect(1.3, 4.1, center: [30, -20]) }
+  nut_pocket = cut(nut_plan, depth: 5.1)
+  sketch rod_view on yz(21) { bores = circle(d: 3.15, center: [12, 11]) + circle(d: 3.15, center: [-12, 11]) + circle(d: 2.15, center: [-20, 11]) }
+  slides = cut(rod_view)
+  frame focus_axis = place(origin: [22, 0, 34], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail = place(origin: [22, 0, 11], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Lid switch" {
+  material "Nylon" (density: 0.0013 g/mm3)
+  color "#34383b"
+  bought
+  designation "Sub-miniature snap switch, 2-pole, wired in the motor supply"
+  sketch plan on xy(43.1) { body = rect(7, 8, center: [-8.5, -70], corner: 0.4) }
+  body = extrude(plan, 9.8)
+  taps = hole(body.top, at: [[-10, -72, 52.9], [-10, -68, 52.9]], d: 1.6, depth: 2.3)
+  sketch lever_plan on xy(50) { lever = rect(3, 3, center: [-3.7, -70]) }
+  lever = extrude(lever_plan, 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

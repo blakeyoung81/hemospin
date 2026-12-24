@@ -1,0 +1,10 @@
+partdown 2
+part "Lead nut" {
+  material "Brass"
+  color "#c9a45a"
+  bought
+  designation "DIN 562 M2 square nut"
+  sketch end_view on yz(29.4) { nut = rect(4, 4, center: [-20, 11]) - circle(d: 2.05, center: [-20, 11]) }
+  nut = extrude(end_view, 1.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

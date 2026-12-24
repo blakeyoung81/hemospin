@@ -1,0 +1,13 @@
+partdown 2
+part "Case screw" {
+  material "304 stainless"
+  color "#c7ccd0"
+  bought
+  designation "ISO 4762 M3 x 12"
+  sketch shank_plan on xy { shank = circle(d: 3) }
+  shank = extrude(shank_plan, 12)
+  sketch head_plan on xy { head = circle(d: 5.5) - ngon(6, across: 2.5) }
+  head = extrude(head_plan, 3, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

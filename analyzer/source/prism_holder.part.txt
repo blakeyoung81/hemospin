@@ -1,0 +1,13 @@
+partdown 2
+part "Prism holder" {
+  material "PETG"
+  color "#faf8f2"
+  made by print(walls: 4, infill: 50)
+  or made by injection_mold, material "ABS"
+  sketch side_view on xz { arm = polygon([[-53, 58.6], [-49, 57.2], [-29.6, 57.2], [-29.6, 61.4], [-30.6, 62.4], [-53, 62.4]]) }
+  arm = extrude(side_view, 11, both: true)
+  sketch pocket_view on xz { pocket = polygon([[-31.6, 57], [-45.9, 57], [-41.1, 61.8], [-36.4, 61.8]]) }
+  pocket = cut(pocket_view, depth: 8.2, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(arm.side(edge[4]), at: [0, 0])
+}

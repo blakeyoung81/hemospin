@@ -1,0 +1,10 @@
+partdown 2
+part "Return lens" {
+  material "Clear PMMA" (density: 0.00118 g/mm3)
+  color "#d5e8ee"
+  bought
+  designation "4.8 mm plano-convex lens, f 10 mm"
+  sketch plan on xy(38.5) { disc = circle(d: 4.8, center: [-42.5, 0]) }
+  disc = extrude(plan, 1.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

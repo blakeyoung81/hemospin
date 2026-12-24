@@ -1,0 +1,102 @@
+partdown 2
+part "Test disc, body" {
+  material "Clear PMMA" (density: 0.00118 g/mm3)
+  color "#cfe3ea"
+  made by machine
+  or made by injection_mold, material "Clear COC" (density: 0.00102 g/mm3)
+  or made by print(process: "SLA"), material "Clear resin" (density: 0.00118 g/mm3), warning "Good for checking the fit, too cloudy for optical readings"
+  param disc_d: length = 80 in 78..82 "Disc diameter"
+  param well_d: length = 1.9 in 1.6..2.4 "Reagent well diameter"
+  param well_r: length = 35 in 34.5..36 "Radius of the well ring"
+  // rough: chambers and channels show the layout and volumes, worked out by hand.
+  // Not modelled: the main diluent sits in a pouch whose seal should open on the 4,000 rpm step. Published frangible seals burst at 20 to 140 kPa,
+  // but the liquid here presses with only about 5 kPa at 2,400 rpm and 14 kPa at 4,000 rpm. So it needs a weaker seal, or a dense bead inside to add pressure.
+  // Not modelled: every stop and siphon depends on surface coatings, and needs bench tests.
+  let sector = formula(r1, r2, a1, a2, is: path([r1 * cos(a1), r1 * sin(a1)], line([r2 * cos(a1), r2 * sin(a1)]), arc([r2 * cos(a2), r2 * sin(a2)], through: [r2 * cos((a1 + a2) / 2), r2 * sin((a1 + a2) / 2)]), line([r1 * cos(a2), r1 * sin(a2)]), arc([r1 * cos(a1), r1 * sin(a1)], through: [r1 * cos((a1 + a2) / 2), r1 * sin((a1 + a2) / 2)])))
+
+  sketch plan on xy(47) { outline = circle(d: disc_d) - circle(d: 15.1) }
+  body = extrude(plan, 5)
+
+  // Blood goes in here. The outer wall sits level with the heparin arm, so no blood stays behind when the disc spins.
+  sketch inlet_plan on body.top { shape = slot(from: [0, 14.2], to: [0, 16], width: 6) & circle(d: 34.8) }
+  inlet = cut(inlet_plan, depth: 3)
+
+  // Clockwise arm: dry EDTA and stain, for white cells.
+  sketch edta_arm_plan on body.top { shape = sector(17.6, 18.4, -6 deg, 81 deg) + turn(rect(1.5, 0.8, center: [17.65, 0]), 81 deg) + stroke([[17.9, -1.7], [22.6, -2.2]], width: 0.8) }
+  edta_arm = cut(edta_arm_plan, depth: 0.5)
+  // Cells are imaged from below through a thin floor, in two lanes, before the fast spin packs them.
+  // Lower lane: undiluted and stained, for white cells. Upper lane: 1 in 100, for red cells and platelets.
+  sketch cell_plan on body.top { lanes = rect(8, 3.6, center: [26, -2.2], corner: 0.5) + rect(8, 3.6, center: [26, 2.2], corner: 0.5) }
+  cell_lanes = cut(cell_plan, depth: 4.2)
+  // Air leaves the lower lane by a vent nearer the centre than the blood, so spinning can't throw blood out of it.
+  sketch white_air_plan on body.top { shape = sector(29.45, 29.95, -12.55 deg, -7 deg) + turn(rect(13.8, 0.5, center: [22.8, 0]), -12.3 deg) }
+  white_air = cut(white_air_plan, depth: 0.3)
+
+  // Filled at the factory with 99 microlitres. The 1 microlitre sampler brings the blood, so nothing here touches the inlet.
+  sketch dilution_chamber_plan on body.top { shape = sector(22, 29.5, 40 deg, 75 deg) }
+  dilution_chamber = cut(dilution_chamber_plan, depth: 1)
+  // The upper lane fills at its outer end and lets air out at its inner end.
+  sketch lane_feed_plan on body.top { shape = sector(28.9, 29.4, 7.5 deg, 41 deg) }
+  lane_feed = cut(lane_feed_plan, depth: 0.3)
+  sketch lane_air_plan on body.top { shape = stroke([[22.599, 2.136], [22.098, 2.128], [20.300, 2.853], [20.087, 2.930]], width: 0.5) }
+  lane_air = cut(lane_air_plan, depth: 0.3)
+
+  // Counter-clockwise arm: dry lithium heparin, for chemistry. The narrow neck is a water-repellent stop.
+  sketch heparin_arm_plan on body.top { shape = sector(16.6, 17.4, 96 deg, 116.2 deg) }
+  heparin_arm = cut(heparin_arm_plan, depth: 1)
+  sketch heparin_neck_plan on body.top { shape = sector(16.75, 17.25, 116 deg, 118.4 deg) }
+  heparin_neck = cut(heparin_neck_plan, depth: 0.3)
+  // Spinning packs the red cells outside and leaves clear plasma inside.
+  sketch plasma_chamber_plan on body.top { shape = sector(17, 22.5, 118 deg, 140 deg) }
+  plasma_chamber = cut(plasma_chamber_plan, depth: 1)
+  sketch cell_trap_plan on body.top { shape = sector(23.4, 27.3, 118 deg, 140 deg) + sector(22.2, 23.7, 126 deg, 132 deg) }
+  cell_trap = cut(cell_trap_plan, depth: 0.95)
+  // Extra blood spills over at radius 18.41, so the plasma volume doesn't depend on how much was added.
+  sketch overflow_plan on body.top { shape = sector(17.91, 18.41, 115.9 deg, 118.5 deg) + stroke([[-8.018, 16.294], [-8.167, 18.694]], width: 0.5) }
+  overflow = cut(overflow_plan, depth: 0.5)
+  sketch waste_chamber_plan on body.top { shape = sector(20, 29.5, 101 deg, 115 deg) }
+  waste_chamber = cut(waste_chamber_plan, depth: 1.5)
+  // This siphon takes 25 microlitres of plasma, down to radius 21.66.
+  sketch plasma_siphon_plan on body.top { shape = stroke([[-16.158, 14.046], [-17.099, 12.885], [-11.741, 7.625], [-12.385, 6.310], [-22.299, 9.009], [-23.481, 5.855]], width: 0.5) }
+  plasma_siphon = cut(plasma_siphon_plan, depth: 0.3)
+
+  // 25 of plasma and 225 of diluent mix here. Siphons on both sides hold each liquid back until its step.
+  sketch mixing_chamber_plan on body.top { shape = sector(19, 30, 164 deg, 235 deg) }
+  mixing_chamber = cut(mixing_chamber_plan, depth: 1)
+  sketch diluent_chamber_plan on body.top { shape = sector(12, 18, 245 deg, 290 deg) }
+  diluent_chamber = cut(diluent_chamber_plan, depth: 3.6)
+  sketch diluent_siphon_plan on body.top { shape = stroke([[-7.159, -16.078], [-8.263, -15.540], [-4.945, -8.921], [-5.777, -8.406], [-12.337, -16.372]], width: 0.5) }
+  diluent_siphon = cut(diluent_siphon_plan, depth: 0.3)
+  sketch outlet_siphon_plan on body.top { shape = stroke([[-17.281, -23.785], [-15.580, -24.933], [-9.004, -17.297], [-7.931, -17.814], [-11.181, -29.128]], width: 0.5) }
+  outlet_siphon = cut(outlet_siphon_plan, depth: 0.3)
+
+  // An open ring channel feeds 22 wells. The two at 45 and 60 degrees, for hemoglobin and HbA1c, fill from the dilution chamber.
+  sketch feed_ring_plan on body.top { shape = sector(31, 31.5, 73 deg, 392 deg) }
+  feed_ring = cut(feed_ring_plan, depth: 0.3)
+  // Wide enough for air to come back out as the wells fill.
+  sketch feed_stubs_plan on body.top { shape = turn(spin(rect(3.4, 0.8, center: [32.7, 0]), count: 22, step: 15 deg), 75 deg) }
+  feed_stubs = cut(feed_stubs_plan, depth: 0.6)
+  sketch cell_necks_plan on body.top { shape = turn(rect(1.4, 0.5, center: [30, 0]), 45 deg) + turn(rect(1.4, 0.5, center: [30, 0]), 60 deg) }
+  cell_necks = cut(cell_necks_plan, depth: 0.3)
+  sketch cell_stubs_plan on body.top { shape = turn(rect(3.8, 0.8, center: [32.5, 0]), 45 deg) + turn(rect(3.8, 0.8, center: [32.5, 0]), 60 deg) }
+  cell_stubs = cut(cell_stubs_plan, depth: 0.6)
+  reagent_wells = hole(body.top, at: ring(center: [0, 0], d: 2 * well_r, count: 24), d: well_d, depth: 3.5)
+
+  // Tints only tell the chambers apart. The real disc is clear.
+  color edta_arm.floor "#e58a86"
+  color heparin_arm.floor "#e58a86"
+  color inlet.floor "#cf4a48"
+  color cell_trap.floor "#c9605c"
+  color waste_chamber.floor "#b98a88"
+  color plasma_chamber.floor "#f0d488"
+  color mixing_chamber.floor "#f4e6b8"
+  color diluent_chamber.floor "#9fc4e6"
+  color dilution_chamber.floor "#eebcc0"
+
+  // Empty pockets balance the chambers. They share what's left between the full-speed step and the step after mixing.
+  sketch balance_pocket_plan on body.top { shape = sector(20.5, 29.5, -50 deg, -16 deg) }
+  balance_pocket = cut(balance_pocket_plan, depth: 1.1)
+  sketch second_balance_pocket_plan on body.top { shape = sector(20.5, 28, 14 deg, 36 deg) }
+  second_balance_pocket = cut(second_balance_pocket_plan, depth: 1.91)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

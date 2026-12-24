@@ -1,0 +1,10 @@
+partdown 2
+part "Pinhole" {
+  material "304 stainless"
+  color "#50585c"
+  bought
+  designation "Blackened pinhole disc, 0.6 mm hole, 4.9 x 0.3 mm"
+  sketch plan on xy(34.7) { disc = circle(d: 4.9, center: [-35, 0]) - circle(d: 0.6, center: [-35, 0]) }
+  disc = extrude(plan, 0.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 2
+part "Colour reader block" {
+  material "PETG"
+  color "#50585c"
+  made by print(walls: 3, infill: 30)
+  or made by injection_mold, material "ABS"
+  // Two dark tunnels: one sends light up, one takes it back down past the rim.
+  sketch plan on xy(24) { outline = rect(23, 20, center: [-38.5, 0], corner: 2) }
+  block = extrude(plan, 17.9)
+  sketch light_plan on block.top { tunnel = circle(d: 5, center: [-35, 0]) }
+  light_tunnel = cut(light_plan, depth: 7.2)
+  // The narrower lower half holds the mixing rod. Its shoulder carries the pinhole.
+  sketch rod_plan on xy(34.7) { tunnel = circle(d: 4.2, center: [-35, 0]) }
+  rod_tunnel = cut(rod_plan)
+  // Room for the LEDs at the bottom.
+  sketch led_plan on xy(25) { pocket = circle(d: 5, center: [-35, 0]) }
+  led_pocket = cut(led_plan)
+  sketch return_plan on block.top { tunnel = circle(d: 5, center: [-42.5, 0]) }
+  return_tunnel = cut(return_plan)
+  top_taps = hole(block.top, at: [[-38.5, 7.4, 41.9], [-38.5, -7.4, 41.9]], d: 1.6, depth: 5)
+  board_taps = hole(block.bottom, at: [[-46.5, 6.5, 24], [-30.5, -6.5, 24]], d: 2, depth: 6.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.bottom, at: [0, 0])
+}

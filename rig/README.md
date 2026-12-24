@@ -23,11 +23,13 @@ python3 rig/spin.py measure --simulate
 | Lid opened, stop button pressed or a wire broken | The relay drops out by itself. The Pico then keeps it off until you start a new run |
 | Over 3,450 rpm for three turns | The Pico, with its own sensor |
 | The two speed sensors disagree, or one goes quiet | `spin.py` |
-| Computer crashes or is unplugged | The Pico after 1 second. The motor controller also stops driving after half a second |
+| Computer crashes or is unplugged | The Pico after 1 second. The motor controller also lets go after half a second, so the disc coasts |
 | Pico program freezes | It restarts within about 1 second, with the relay off |
 | Motor fault, high voltage or speed not reached in time | `spin.py` |
 
 None of this stops the disc at once. With power cut, it coasts. **Keep the lid shut until it has fully stopped.**
+
+The switch test runs at 300 rpm, so it doesn't prove the cut-off at full speed.
 
 It also can't detect a relay whose contacts have stuck closed. The switch test can, so repeat it before each day's work.
 
@@ -68,7 +70,13 @@ VBUS ── stop button ── lid switch ──┬── relay coil ── rela
 
 Don't leave out the inrush limiter, an NTC type rated for at least 3 A. Connecting power suddenly can damage the motor controller, and its maker [warns against it](https://mjbots.github.io/moteus/guides/electrical-setup/). For the same reason, never plug or unplug the controller's power connector while the supply is on.
 
-**Flash.** VBUS, then a 2.7 Ω 3 W resistor, a 3 W white LED rated for at least 700 mA, the flash transistor, and GND. Put a 470 µF capacitor (10 V or more) between VBUS and GND, close to the LED. Those values keep the LED within its rating even if it gets stuck on.
+**24 V negative.** Run it straight from the supply to the controller, in thick wire. Keep it off the solder board. If it comes loose, motor current can flow through the USB adapter and into your computer.
+
+**Lid switches.** Use two in series, on different edges. One jammed lever would look like a closed lid.
+
+**Inrush limiter.** It passes about 29 W at most while cold. If the motor can't reach speed, check the logged voltage before you change anything. Leave a few minutes between power-ups so it can cool. A cold limiter also means the 3 A fuse is slow to blow, so treat the fuse as a backup.
+
+**Flash.** VBUS, then a 2.7 Ω 3 W resistor, a 3 W white LED rated for at least 700 mA, the flash transistor, and GND. Put a 470 µF capacitor (10 V or more) between VBUS and GND, close to the LED. Those values keep the LED within its rating even if it gets stuck on, as long as you fit a heatsink. A stuck LED would draw about 0.8 A in all, more than an ordinary USB port allows, so use a powered hub or a charger-rated port.
 
 **Mark.** Paint the hub matt black and add one reflective stripe about 4 mm wide. Aim the sensor at it.
 
@@ -122,6 +130,7 @@ After that, use `neck-hold`, `neck-steps`, `siphon`, `measure` and `plasma` for 
 - `--phase 90` turns the frozen picture by 90 degrees. It goes from 0 to 330.
 - `--flash 20` makes a longer, brighter flash. At 3,000 rpm, 10 µs blurs the outer channels by about 0.1 mm, and 20 µs doubles that.
 - Set the camera's exposure by hand, long enough to catch at least one flash: 1/30 second works above 1,800 rpm, and 300 rpm needs 1/5 second.
+- If you see bright bands, use an exposure that's a whole number of turns, such as 1/25 second at 3,000 rpm. Block out room light.
 - The picture drifts while the speed is changing. That's expected.
 
 Each run saves a log in `runs/`, with the target speed, both measured speeds, torque and voltage 10 or more times a second.

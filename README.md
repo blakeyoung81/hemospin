@@ -25,7 +25,7 @@ Most of this was drafted with an AI assistant. No engineer has reviewed it. If y
 
 ## Start here
 
-- **Build the first test:** [docs/BUILD.md](docs/BUILD.md). A shielded spinner and four milled discs, about $745. It answers one question: can the disc measure out 25 µL of clear plasma using only spin speed?
+- **Build the first test:** [docs/BUILD.md](docs/BUILD.md). A shielded spinner and four milled discs, about $1,185 to $2,225. [Every part and price](docs/PARTS.md). It answers one question: can the disc measure out 25 µL of clear plasma using only spin speed?
 - **See how it becomes real:** [docs/ROADMAP.md](docs/ROADMAP.md). Seven stages, what each has to prove, and ways to pay for it.
 - **Understand the design:** [docs/DESIGN.md](docs/DESIGN.md). How it works, what's unproven, what it costs, and our sources.
 - **Help:** [CONTRIBUTING.md](CONTRIBUTING.md). Several jobs need no lab and no money.

@@ -34,6 +34,7 @@ MOTOR_CONFIG = {
     "servo.max_velocity": 55.5,  # above 3,330 rpm it starts reducing power
     "servo.max_velocity_derate": 1.0,  # and reaches zero power at 3,390
     "servo.max_regen_power_W": 10.0,
+    "servo.timeout_mode": 0,  # if this script dies, let go and coast. The default drives the motor to a stop
     "servopos.position_min": math.nan,  # no position limits: it has to keep turning
     "servopos.position_max": math.nan,
 }

@@ -4,7 +4,7 @@
 
 Nobody has built this rig yet. These are our best instructions, not proven ones. Read [SAFETY.md](../SAFETY.md) first. No human blood.
 
-**Cost:** about $745 for tests 1 to 4, then about $840 for test 5. **Time:** about seven weeks, mostly waiting for discs.
+**Cost:** about $1,185 to $2,225 for tests 1 to 4, then $690 to $1,870 for test 5. The range is mostly the discs, which no shop has quoted yet. **Time:** about seven weeks, mostly waiting for discs.
 
 ## What you'll make
 
@@ -23,36 +23,33 @@ The lanes are the same except for the neck: 0.50 mm (one dot), 0.35 mm (two dots
 
 ## Shopping list
 
-Prices are from December 2026, before tax and shipping. "Listed" means we saw it on a seller's page. The rest are estimates.
+Part numbers, sellers and links are in **[PARTS.md](PARTS.md)**, checked on December 24, 2026. No shop has quoted the discs yet, so their price is our guess.
 
-**Buy first, for tests 1 to 4: about $745**
+**Buy first, for tests 1 to 4: about $2,225, or $1,185 for the lowest-cost version**
 
-| Item | What to get | Price | |
-|---|---|---|---|
-| Motor and controller | mjbots [moteus-c1 developer kit](https://mjbots.com/products/moteus-c1-developer-kit) | $149 | Listed, but sold out on December 24 |
-| Shield | Stainless pot with walls at least 1 mm thick, 6 mm polycarbonate lid, bolts, two latches | $70 | Estimate |
-| Cut-off | Lid switch, emergency stop button, 5 V relay, 5 Ω inrush limiter, 3 A fuse | $20 | Estimate |
-| Disc mount | 15 mm hub with a screw-down clamp, printed or turned | $15 | Estimate |
-| Flash | Raspberry Pi Pico, reflective sensor, bright white LED, driver | $30 | Estimate |
-| Camera | USB camera with manual exposure, close-up lens | $60 | Estimate |
-| Discs | 4 test discs and 2 plain ones | $210 | Estimate, the biggest unknown |
-| Lid film | Clear adhesive film for lab plates, small roller | $35 | Estimate |
-| Coatings and dye | PVA powder, fluoropolymer water-repellent coating, Tween 20, food dye | $50 | Estimate |
-| Pipette | 10 to 100 µL, with tips | $45 | Part listed |
-| Scale | Reads to 1 mg | $25 | Estimate |
-| Protection | Goggles, face shield, gloves, coat | $35 | Estimate |
+| Item | What to get | Price |
+|---|---|---|
+| Motor and controller | mjbots [moteus-c1 developer kit](https://mjbots.com/products/moteus-c1-developer-kit), plus a spare power plug | $151 |
+| Camera | USB webcam with manual exposure | $55 |
+| Flash and cut-off | Raspberry Pi Pico, mark sensor, white LED, relay, stop button, two lid switches, fuse, inrush limiter, wire | $103 |
+| Shield | 12 gauge steel pot, 6 mm polycarbonate lid and a spare, bolts, latches | $133 |
+| Disc mount | 15 mm aluminum hub with a screw-down clamp, black paint, reflective tape | $116 |
+| Lid film | Clear sealing film for lab plates | $259 |
+| Coatings and dye | PVA powder, fluoropolymer water-repellent coating, food dye | $106 |
+| Pipette and scale | 10 to 100 µL with tips, and a scale that reads to 1 mg | $172 |
+| Protection | Goggles, face shield, gloves, coats | $59 |
+| Small tools | Fine needles, small roller | $18 |
+| Shipping | Seven or more sellers | $152, estimate |
+| Discs | 4 test discs and 2 plain ones | $900, **guess** |
 
-**Buy only after test 4 passes: about $840**
+**Buy only after test 4 passes: about $1,870**
 
-| Item | What to get | Price | |
-|---|---|---|---|
-| Ten more discs | With the neck width that worked best | $500 | Estimate |
-| Pig blood | 100 mL with K2 EDTA so it doesn't clot (Lampire 7204907) | $102 | Listed |
-| Cold shipping | Timed to arrive the day before | $60 | Estimate |
-| Microscope | 400x, with a cell counting slide | $150 | Estimate |
-| Cleanup | Bleach, pads, sealed waste bags | $30 | Estimate |
-
-**If the motor kit is still sold out,** you can buy its parts separately: a moteus-c1 controller ($69), an mj5208 motor, an mjcanfd-usb-1x adapter and a 24 V supply. We haven't priced the full set. The software only works with moteus controllers.
+| Item | What to get | Price |
+|---|---|---|
+| Ten more discs | With the neck width that worked best | $1,500, **guess** |
+| Pig blood | 50 mL with K2 EDTA so it doesn't clot, shipped cold the day before | $142 |
+| Microscope | 400x, with a cell counting slide | $148 |
+| Cleanup | Sharps box, bleach, pads, sealed waste bags | $82 |
 
 **To spend less:** use a makerspace mill for the discs, borrow the microscope, or look at an existing open design. One research group shared files for a [disc spinner and camera](https://data.mendeley.com/datasets/5rrc89f2kj) that they say costs about €350 to make. We haven't checked whether it fits this disc or reaches these speeds.
 
@@ -69,10 +66,10 @@ They take longest, so order first.
 
 1. Bolt the motor to the bottom of the pot, on a stiff plate. Everything that spins stays below the rim.
 2. Make the hub: a 15.0 mm post for the disc's 15.10 mm hole, with a flat shoulder and a screw-down clamp. Keep the clamp under 19 mm across, since the channels start just past that.
-3. Bolt on the polycarbonate lid with two latches.
+3. Bolt on the polycarbonate lid with two latches. We haven't drawn how a square lid and latches attach to a round pot, so work that out and have someone check it. If you do, please share it.
 4. Wire the lid switch, stop button and relay as shown in the [wiring guide](../rig/README.md#wiring). Opening the lid, pressing stop or breaking a wire must all cut motor power. Closing the lid again must not bring it back.
 5. Point the camera down through the lid. Mount the LED beside it.
-6. Put a small reflective mark on the hub. The sensor sees it once per turn, and the Pico fires a 10 µs flash each time, so the disc looks frozen.
+6. Put a small reflective mark on the hub. The sensor sees it once per turn, and the Pico fires a 10 µs flash each time, so the disc looks frozen. Block out room light.
 7. Install the [rig software](../rig/README.md#set-up). It has only been tested in simulation, so follow its first-run order.
 
 The software sets the controller's speed limit before every run, and the Pico cuts power by itself above 3,450 rpm. The controller works in turns per second:
@@ -135,7 +132,7 @@ We expect these opening speeds, in rpm, across loads of 80 to 98 µL:
 
 ### Test 4. It measures 25 µL of water
 
-1. Check the pipette on the scale. 50 µL of water should weigh 50 mg, give or take 1.
+1. Check the pipette on the scale. Weigh ten 50 µL shots of water together: 500 mg, give or take 10. One shot is too light for a 1 mg scale to judge.
 2. Using the best neck width, load 80, 89 or 98 µL. Load the same amount in all three lanes. Do 10 runs of each. A lane needs at least 74 µL to work.
 3. Run `measure`. It reaches 2,400 rpm in about a second and holds for 20, spins at 3,000 for 30 seconds, slows to 250 for 20, then returns to 1,500.
 4. Photograph the pocket during the last 30 seconds.

@@ -14,7 +14,7 @@ Seven stages. Each one has to pass before the next is worth paying for. If a sta
 
 ## 1. Make the disc work
 
-Follow [BUILD.md](BUILD.md). It starts with a $745 water test, then $840 for pig blood, and $75 for an optional pouch test.
+Follow [BUILD.md](BUILD.md). It starts with a water test for about $1,185 to $2,225, then $690 to $1,870 for pig blood, and $75 for an optional pouch test. [PARTS.md](PARTS.md) has every price.
 
 **Passes when** 30 lanes out of 30 deliver 23.75 to 26.25 µL of clear plasma.
 
